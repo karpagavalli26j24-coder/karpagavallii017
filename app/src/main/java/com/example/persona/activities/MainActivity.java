@@ -53,6 +53,8 @@ public class MainActivity extends AppCompatActivity {
     // Home views
     private TextView tvWelcomeGreeting;
     private TextView tvResultsCount;
+    private View layoutActiveFilter;
+    private TextView tvActiveFilter;
     private View cardHomeEmpty;
     private TextInputEditText etSearch;
     private ChipGroup chipGroupCategories;
@@ -80,6 +82,7 @@ public class MainActivity extends AppCompatActivity {
     private List<Personality> allPersonalities;
     private List<LearningModule> allLearningModules;
     private String selectedCategory = ArchiveStore.CATEGORY_ALL;
+    private String selectedSort = ArchiveStore.SORT_DEFAULT;
     private String currentQuery = "";
     private boolean updatingChipsFromNav = false;
 
@@ -93,6 +96,8 @@ public class MainActivity extends AppCompatActivity {
         archiveStore = new ArchiveStore(this);
         allPersonalities = archiveStore.getAllPersonalities();
         allLearningModules = archiveStore.getLearningModules();
+        selectedCategory = archiveStore.getSelectedCategory();
+        selectedSort = archiveStore.getSortOption();
 
         rootView = findViewById(R.id.main);
         bottomNav = findViewById(R.id.bottom_navigation);
@@ -105,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         bindViews();
+        syncCategoryChip(selectedCategory);
         setupRecyclerViews();
         setupListeners();
         setupBackNavigation();
@@ -131,6 +137,8 @@ public class MainActivity extends AppCompatActivity {
 
         tvWelcomeGreeting = findViewById(R.id.tv_welcome_greeting);
         tvResultsCount = findViewById(R.id.tv_results_count);
+        layoutActiveFilter = findViewById(R.id.layout_active_filter);
+        tvActiveFilter = findViewById(R.id.tv_active_filter);
         cardHomeEmpty = findViewById(R.id.card_home_empty);
         etSearch = findViewById(R.id.et_search);
         chipGroupCategories = findViewById(R.id.chip_group_categories);
@@ -173,6 +181,7 @@ public class MainActivity extends AppCompatActivity {
 
         categoryAdapter = new CategoryAdapter(category -> {
             selectedCategory = category.getKey();
+            archiveStore.saveSelectedCategory(selectedCategory);
             currentQuery = "";
             etSearch.setText("");
             syncCategoryChip(selectedCategory);
@@ -229,21 +238,19 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 selectedCategory = mapChipIdToCategory(checkedIds.get(0));
             }
+            archiveStore.saveSelectedCategory(selectedCategory);
             refreshHomeList();
         });
+
+        findViewById(R.id.btn_sort_filter).setOnClickListener(v -> showSortDialog());
+        findViewById(R.id.btn_clear_saved_filter).setOnClickListener(v -> resetAllFilters());
 
         findViewById(R.id.btn_browse_home).setOnClickListener(
                 v -> bottomNav.setSelectedItemId(R.id.nav_home)
         );
         findViewById(R.id.btn_open_search_home).setOnClickListener(v -> openSearchScreen());
         findViewById(R.id.btn_open_search_categories).setOnClickListener(v -> openSearchScreen());
-        findViewById(R.id.btn_reset_home_search).setOnClickListener(v -> {
-            selectedCategory = ArchiveStore.CATEGORY_ALL;
-            currentQuery = "";
-            syncCategoryChip(selectedCategory);
-            etSearch.setText("");
-            refreshHomeList();
-        });
+        findViewById(R.id.btn_reset_home_search).setOnClickListener(v -> resetAllFilters());
         findViewById(R.id.card_stat_favorites).setOnClickListener(
                 v -> bottomNav.setSelectedItemId(R.id.nav_favorites)
         );
@@ -343,13 +350,96 @@ public class MainActivity extends AppCompatActivity {
         refreshProfileStats();
     }
 
+    private void resetAllFilters() {
+        selectedCategory = ArchiveStore.CATEGORY_ALL;
+        selectedSort = ArchiveStore.SORT_DEFAULT;
+        currentQuery = "";
+        archiveStore.resetFilters();
+        syncCategoryChip(selectedCategory);
+        etSearch.setText("");
+        refreshHomeList();
+        Snackbar.make(rootView, R.string.msg_filters_reset, Snackbar.LENGTH_SHORT).show();
+    }
+
+    private void showSortDialog() {
+        final String[] keys = {
+                ArchiveStore.SORT_DEFAULT,
+                ArchiveStore.SORT_NAME_ASC,
+                ArchiveStore.SORT_NAME_DESC,
+                ArchiveStore.SORT_CATEGORY,
+                ArchiveStore.SORT_FAVORITES_FIRST
+        };
+        final String[] labels = {
+                getString(R.string.sort_default),
+                getString(R.string.sort_name_asc),
+                getString(R.string.sort_name_desc),
+                getString(R.string.sort_category),
+                getString(R.string.sort_favorites_first)
+        };
+
+        int checkedIndex = 0;
+        for (int i = 0; i < keys.length; i++) {
+            if (keys[i].equals(selectedSort)) {
+                checkedIndex = i;
+                break;
+            }
+        }
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_sort_title)
+                .setSingleChoiceItems(labels, checkedIndex, (dialog, which) -> {
+                    selectedSort = keys[which];
+                    archiveStore.saveSortOption(selectedSort);
+                    refreshHomeList();
+                    dialog.dismiss();
+                    Snackbar.make(
+                            rootView,
+                            getString(R.string.msg_filter_saved, labels[which]),
+                            Snackbar.LENGTH_SHORT
+                    ).show();
+                })
+                .setNeutralButton(R.string.action_reset_filters, (dialog, which) -> resetAllFilters())
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private String getSortLabel(String key) {
+        if (ArchiveStore.SORT_NAME_ASC.equals(key)) {
+            return getString(R.string.sort_name_asc);
+        } else if (ArchiveStore.SORT_NAME_DESC.equals(key)) {
+            return getString(R.string.sort_name_desc);
+        } else if (ArchiveStore.SORT_CATEGORY.equals(key)) {
+            return getString(R.string.sort_category);
+        } else if (ArchiveStore.SORT_FAVORITES_FIRST.equals(key)) {
+            return getString(R.string.sort_favorites_first);
+        }
+        return getString(R.string.sort_default);
+    }
+
     private void refreshHomeList() {
+        Set<String> favIds = archiveStore.getFavoriteIds();
         List<Personality> filtered = ArchiveStore.filterPersonalities(
                 allPersonalities, selectedCategory, currentQuery
         );
-        homeAdapter.submitData(filtered, archiveStore.getFavoriteIds());
-        tvResultsCount.setText(getString(R.string.format_results_count, filtered.size()));
-        cardHomeEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
+        List<Personality> sorted = ArchiveStore.sortPersonalities(
+                filtered, selectedSort, favIds
+        );
+        homeAdapter.submitData(sorted, favIds);
+        tvResultsCount.setText(getString(R.string.format_results_count, sorted.size()));
+        cardHomeEmpty.setVisibility(sorted.isEmpty() ? View.VISIBLE : View.GONE);
+
+        boolean hasCustomFilter = !ArchiveStore.CATEGORY_ALL.equalsIgnoreCase(selectedCategory)
+                || !ArchiveStore.SORT_DEFAULT.equals(selectedSort);
+        if (hasCustomFilter) {
+            layoutActiveFilter.setVisibility(View.VISIBLE);
+            tvActiveFilter.setText(getString(
+                    R.string.format_active_filter,
+                    selectedCategory,
+                    getSortLabel(selectedSort)
+            ));
+        } else {
+            layoutActiveFilter.setVisibility(View.GONE);
+        }
     }
 
     private void refreshCategoriesList() {

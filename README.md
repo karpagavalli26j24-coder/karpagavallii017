@@ -90,6 +90,11 @@ app/src/main/
 - **Multi-Token Search (`ArchiveStore.filterPersonalities`):** Case-insensitive matching across personality **name**, **category**, role, era, summary, and historical importance, unit-tested by `SearchFunctionTest`.
 - **Inline Home Search:** Remains live with instant filtering and a **Reset Search** button on empty results.
 
+### Filter & Sort Persistence (Phase 17)
+- **Category Filtering & Saved State (`ArchiveStore`):** Persists both the active **Category Filter** and **Sort Order** in `SharedPreferences` so preferences are restored automatically across launches.
+- **Sort Options (`MainActivity`):** Choose **Featured (Default)**, **Name (A–Z)**, **Name (Z–A)**, **Category**, or **Favorites First** from the **Sort** dialog; displays a saved-filter banner with one-tap **Reset**.
+- **Unit Tests:** `FilterSortTest` verifies all sorting modes and combined category filter + sort pipelines.
+
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.
 2. Choose this repository folder containing `settings.gradle.kts`.

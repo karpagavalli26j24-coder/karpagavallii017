@@ -11,6 +11,7 @@ import com.example.persona.models.Personality;
 import com.example.persona.models.TimelineEvent;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -30,9 +31,17 @@ public class ArchiveStore {
     public static final String CATEGORY_SOCIAL_REFORMERS = "Social Reformers";
     public static final String CATEGORY_WORLD_LEADERS = "World Leaders";
 
+    public static final String SORT_DEFAULT = "default";
+    public static final String SORT_NAME_ASC = "name_asc";
+    public static final String SORT_NAME_DESC = "name_desc";
+    public static final String SORT_CATEGORY = "category";
+    public static final String SORT_FAVORITES_FIRST = "favorites_first";
+
     private static final String PREFS_NAME = "persona_archive_prefs";
     private static final String KEY_FAVORITES = "favorite_ids";
     private static final String KEY_COMPLETED_LESSONS = "completed_lesson_ids";
+    private static final String KEY_SELECTED_CATEGORY = "selected_category_filter";
+    private static final String KEY_SORT_OPTION = "selected_sort_option";
 
     private final SharedPreferences prefs;
     private final List<Personality> personalities;
@@ -138,6 +147,77 @@ public class ArchiveStore {
             }
         }
         return count;
+    }
+
+    public String getSelectedCategory() {
+        return prefs.getString(KEY_SELECTED_CATEGORY, CATEGORY_ALL);
+    }
+
+    public void saveSelectedCategory(String category) {
+        String value = (category == null || category.trim().isEmpty())
+                ? CATEGORY_ALL
+                : category.trim();
+        prefs.edit().putString(KEY_SELECTED_CATEGORY, value).apply();
+    }
+
+    public String getSortOption() {
+        return prefs.getString(KEY_SORT_OPTION, SORT_DEFAULT);
+    }
+
+    public void saveSortOption(String sortOption) {
+        String value = (sortOption == null || sortOption.trim().isEmpty())
+                ? SORT_DEFAULT
+                : sortOption.trim();
+        prefs.edit().putString(KEY_SORT_OPTION, value).apply();
+    }
+
+    public void resetFilters() {
+        prefs.edit()
+                .putString(KEY_SELECTED_CATEGORY, CATEGORY_ALL)
+                .putString(KEY_SORT_OPTION, SORT_DEFAULT)
+                .apply();
+    }
+
+    public static List<Personality> sortPersonalities(
+            List<Personality> source,
+            String sortOption,
+            Set<String> favoriteIds
+    ) {
+        List<Personality> sorted = new ArrayList<>(source);
+        String option = sortOption == null ? SORT_DEFAULT : sortOption.trim();
+        Set<String> favs = favoriteIds == null ? new HashSet<>() : favoriteIds;
+
+        switch (option) {
+            case SORT_NAME_ASC:
+                sorted.sort(Comparator.comparing(
+                        p -> p.getName().toLowerCase(Locale.US)
+                ));
+                break;
+            case SORT_NAME_DESC:
+                sorted.sort((a, b) -> b.getName().toLowerCase(Locale.US)
+                        .compareTo(a.getName().toLowerCase(Locale.US)));
+                break;
+            case SORT_CATEGORY:
+                sorted.sort(Comparator
+                        .comparing((Personality p) -> p.getCategory().toLowerCase(Locale.US))
+                        .thenComparing(p -> p.getName().toLowerCase(Locale.US)));
+                break;
+            case SORT_FAVORITES_FIRST:
+                sorted.sort((a, b) -> {
+                    boolean aFav = favs.contains(a.getId());
+                    boolean bFav = favs.contains(b.getId());
+                    if (aFav != bFav) {
+                        return aFav ? -1 : 1;
+                    }
+                    return a.getName().toLowerCase(Locale.US)
+                            .compareTo(b.getName().toLowerCase(Locale.US));
+                });
+                break;
+            case SORT_DEFAULT:
+            default:
+                break;
+        }
+        return sorted;
     }
 
     public Set<String> getFavoriteIds() {

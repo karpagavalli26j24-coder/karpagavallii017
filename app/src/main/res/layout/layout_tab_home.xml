@@ -233,7 +233,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_lg"
-            android:layout_marginBottom="@dimen/spacing_sm"
+            android:layout_marginBottom="@dimen/spacing_xs"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -248,7 +248,55 @@
                 android:id="@+id/tv_results_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
                 android:textAppearance="@style/TextAppearance.Persona.Caption" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_sort_filter"
+                style="@style/Widget.Persona.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:minHeight="36dp"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:text="@string/action_sort"
+                android:textSize="12sp"
+                app:icon="@drawable/ic_sort"
+                app:iconGravity="textStart"
+                app:iconPadding="4dp"
+                app:iconSize="16dp" />
+
+        </LinearLayout>
+
+        <!-- Saved Active Filter Banner -->
+        <LinearLayout
+            android:id="@+id/layout_active_filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tv_active_filter"
+                style="@style/Widget.Persona.EraChip"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_clear_saved_filter"
+                style="@style/Widget.Persona.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:minHeight="32dp"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:text="@string/action_reset_filters"
+                android:textSize="12sp" />
 
         </LinearLayout>
 
