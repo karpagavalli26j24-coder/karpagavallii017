@@ -216,7 +216,8 @@ public class ArchiveStore {
                 "Known as the People's President, inspiring millions through science, humility, and education.",
                 "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
                 "AK",
-                R.color.persona_primary
+                R.color.persona_primary,
+                R.drawable.portrait_apj_kalam
         ));
         list.add(new Personality(
                 "shivaji_maharaj",
@@ -227,7 +228,8 @@ public class ArchiveStore {
                 "Pioneered naval strategy, administrative reforms, and resilient statecraft in 17th-century India.",
                 "Never bend your head; always hold it high.",
                 "SM",
-                R.color.persona_primary
+                R.color.persona_primary,
+                R.drawable.portrait_shivaji_maharaj
         ));
         list.add(new Personality(
                 "ashoka",
@@ -238,7 +240,8 @@ public class ArchiveStore {
                 "Embraced compassion, public welfare, and ethical governance inscribed across stone edicts.",
                 "Peace and kindness endure far longer than conquest.",
                 "EA",
-                R.color.persona_primary
+                R.color.persona_primary,
+                R.drawable.portrait_ashoka
         ));
 
         // Freedom Fighters
@@ -251,7 +254,8 @@ public class ArchiveStore {
                 "Guided India's independence movement through Satyagraha, truth, and peaceful civil resistance.",
                 "Be the change that you wish to see in the world.",
                 "MG",
-                R.color.persona_secondary
+                R.color.persona_secondary,
+                R.drawable.portrait_mahatma_gandhi
         ));
         list.add(new Personality(
                 "rani_lakshmibai",
@@ -262,7 +266,8 @@ public class ArchiveStore {
                 "Led Jhansi with fearless courage and became an enduring symbol of resistance and liberty.",
                 "We fight for independence, with honor guiding every step.",
                 "RL",
-                R.color.persona_secondary
+                R.color.persona_secondary,
+                R.drawable.portrait_rani_lakshmibai
         ));
         list.add(new Personality(
                 "subhas_bose",
@@ -273,7 +278,8 @@ public class ArchiveStore {
                 "Mobilized the Indian National Army and stirred generations with calls for complete independence.",
                 "Freedom is not given, it is taken.",
                 "SB",
-                R.color.persona_secondary
+                R.color.persona_secondary,
+                R.drawable.portrait_subhas_bose
         ));
 
         // Scientists
@@ -286,7 +292,8 @@ public class ArchiveStore {
                 "Discovered the Raman Effect on light scattering, earning Asia's first Nobel Prize in Science.",
                 "Ask the right questions, and nature will open the doors to her secrets.",
                 "CR",
-                R.color.persona_tertiary
+                R.color.persona_tertiary,
+                R.drawable.portrait_cv_raman
         ));
         list.add(new Personality(
                 "ada_lovelace",
@@ -297,7 +304,8 @@ public class ArchiveStore {
                 "Wrote the first published algorithm intended for Charles Babbage's Analytical Engine.",
                 "That brain of mine is something more than merely mortal; as time will show.",
                 "AL",
-                R.color.persona_tertiary
+                R.color.persona_tertiary,
+                R.drawable.portrait_ada_lovelace
         ));
         list.add(new Personality(
                 "marie_curie",
@@ -308,7 +316,8 @@ public class ArchiveStore {
                 "First person to win two Nobel Prizes across distinct scientific disciplines.",
                 "Nothing in life is to be feared, it is only to be understood.",
                 "MC",
-                R.color.persona_tertiary
+                R.color.persona_tertiary,
+                R.drawable.portrait_marie_curie
         ));
 
         // Writers
@@ -321,7 +330,8 @@ public class ArchiveStore {
                 "Author of the Thirukkural, a timeless treatise on virtue, governance, and human love.",
                 "Wealth of knowledge is the greatest wealth; all else fades away.",
                 "TV",
-                R.color.persona_secondary
+                R.color.persona_secondary,
+                R.drawable.portrait_thiruvalluvar
         ));
         list.add(new Personality(
                 "rabindranath_tagore",
@@ -332,7 +342,8 @@ public class ArchiveStore {
                 "First non-European Nobel laureate in Literature, author of Gitanjali and celebrated educator.",
                 "You can't cross the sea merely by standing and staring at the water.",
                 "RT",
-                R.color.persona_secondary
+                R.color.persona_secondary,
+                R.drawable.portrait_rabindranath_tagore
         ));
         list.add(new Personality(
                 "william_shakespeare",
@@ -343,7 +354,8 @@ public class ArchiveStore {
                 "Renowned dramatist whose plays and sonnets profoundly shaped world literature and language.",
                 "We know what we are, but know not what we may be.",
                 "WS",
-                R.color.persona_secondary
+                R.color.persona_secondary,
+                R.drawable.portrait_william_shakespeare
         ));
 
         // Social Reformers
@@ -356,7 +368,8 @@ public class ArchiveStore {
                 "Founded India's first girls' school in Pune and championed women's education and dignity.",
                 "Go, get education; be self-reliant and work.",
                 "SP",
-                R.color.persona_primary
+                R.color.persona_primary,
+                R.drawable.portrait_savitribai_phule
         ));
         list.add(new Personality(
                 "br_ambedkar",
@@ -367,7 +380,8 @@ public class ArchiveStore {
                 "Principal architect of the Indian Constitution who fought tirelessly for justice and equality.",
                 "Cultivation of mind should be the ultimate aim of human existence.",
                 "BA",
-                R.color.persona_primary
+                R.color.persona_primary,
+                R.drawable.portrait_br_ambedkar
         ));
         list.add(new Personality(
                 "ram_mohan_roy",
@@ -378,7 +392,8 @@ public class ArchiveStore {
                 "Pioneered modern education, press freedom, and vital social reforms in 19th-century Bengal.",
                 "Truth and reason illuminate the path toward a just society.",
                 "RR",
-                R.color.persona_primary
+                R.color.persona_primary,
+                R.drawable.portrait_ram_mohan_roy
         ));
 
         // World Leaders
@@ -391,7 +406,8 @@ public class ArchiveStore {
                 "Champion of reconciliation and democracy who became South Africa's first Black president.",
                 "It always seems impossible until it's done.",
                 "NM",
-                R.color.persona_tertiary
+                R.color.persona_tertiary,
+                R.drawable.portrait_nelson_mandela
         ));
         list.add(new Personality(
                 "abraham_lincoln",
@@ -402,7 +418,8 @@ public class ArchiveStore {
                 "Preserved unity and helped end slavery through steady resolve and principled leadership.",
                 "In the end, it's not the years in your life that count. It's the life in your years.",
                 "AL",
-                R.color.persona_tertiary
+                R.color.persona_tertiary,
+                R.drawable.portrait_abraham_lincoln
         ));
         list.add(new Personality(
                 "elizabeth_i",
@@ -413,7 +430,8 @@ public class ArchiveStore {
                 "Guided the Elizabethan era, fostering cultural flourishing, literature, and maritime exploration.",
                 "I have already joined myself in marriage to a husband, namely the kingdom of England.",
                 "QE",
-                R.color.persona_tertiary
+                R.color.persona_tertiary,
+                R.drawable.portrait_elizabeth_i
         ));
 
         return list;

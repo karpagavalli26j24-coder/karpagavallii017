@@ -1,14 +1,13 @@
 package com.example.persona.adapter;
 
-import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.persona.R;
@@ -55,9 +54,8 @@ public class PersonalityAdapter extends RecyclerView.Adapter<PersonalityAdapter.
         Personality item = items.get(position);
         boolean isFav = favoriteIds.contains(item.getId());
 
-        holder.tvInitials.setText(item.getInitials());
-        int tintColor = ContextCompat.getColor(holder.itemView.getContext(), item.getBadgeColorRes());
-        holder.tvInitials.setBackgroundTintList(ColorStateList.valueOf(tintColor));
+        holder.ivPortrait.setImageResource(item.getPhotoRes());
+        holder.ivPortrait.setContentDescription(item.getName());
 
         holder.tvName.setText(item.getName());
         holder.tvRoleEra.setText(holder.itemView.getContext().getString(
@@ -79,7 +77,7 @@ public class PersonalityAdapter extends RecyclerView.Adapter<PersonalityAdapter.
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        final TextView tvInitials;
+        final ImageView ivPortrait;
         final TextView tvName;
         final TextView tvRoleEra;
         final TextView tvSummary;
@@ -88,7 +86,7 @@ public class PersonalityAdapter extends RecyclerView.Adapter<PersonalityAdapter.
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvInitials = itemView.findViewById(R.id.tv_initials);
+            ivPortrait = itemView.findViewById(R.id.iv_portrait);
             tvName = itemView.findViewById(R.id.tv_name);
             tvRoleEra = itemView.findViewById(R.id.tv_role_era);
             tvSummary = itemView.findViewById(R.id.tv_summary);

@@ -134,4 +134,9 @@
         <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
         <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
     </style>
+
+    <style name="ShapeAppearanceOverlay.Persona.Portrait" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/portrait_corner_radius</item>
+    </style>
 </resources>

@@ -5,8 +5,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.animation.AnimationUtils;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -359,13 +361,27 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showPersonalityDialog(Personality p) {
-        String message = p.getRole() + "\n" + p.getEra()
-                + "\n\n" + p.getSummary()
-                + "\n\n\"" + p.getQuote() + "\"";
+        View dialogView = LayoutInflater.from(this)
+                .inflate(R.layout.dialog_personality_detail, null);
+
+        ImageView ivPortrait = dialogView.findViewById(R.id.iv_detail_portrait);
+        TextView tvName = dialogView.findViewById(R.id.tv_detail_name);
+        TextView tvRoleEra = dialogView.findViewById(R.id.tv_detail_role_era);
+        TextView tvCategory = dialogView.findViewById(R.id.tv_detail_category);
+        TextView tvSummary = dialogView.findViewById(R.id.tv_detail_summary);
+        TextView tvQuote = dialogView.findViewById(R.id.tv_detail_quote);
+
+        ivPortrait.setImageResource(p.getPhotoRes());
+        ivPortrait.setContentDescription(p.getName());
+        tvName.setText(p.getName());
+        tvRoleEra.setText(getString(R.string.format_role_era, p.getRole(), p.getEra()));
+        tvCategory.setText(p.getCategory().toUpperCase(Locale.US));
+        tvSummary.setText(p.getSummary());
+        tvQuote.setText(getString(R.string.format_quote, p.getQuote()));
+
         boolean isFav = archiveStore.isFavorite(p.getId());
         new MaterialAlertDialogBuilder(this)
-                .setTitle(p.getName())
-                .setMessage(message)
+                .setView(dialogView)
                 .setPositiveButton(R.string.action_ok, null)
                 .setNeutralButton(
                         isFav ? R.string.nav_favorites : R.string.cd_toggle_favorite,

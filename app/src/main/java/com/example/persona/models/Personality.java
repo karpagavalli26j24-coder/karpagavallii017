@@ -1,5 +1,7 @@
 package com.example.persona.models;
 
+import androidx.annotation.DrawableRes;
+
 public class Personality {
 
     private final String id;
@@ -11,6 +13,8 @@ public class Personality {
     private final String quote;
     private final String initials;
     private final int badgeColorRes;
+    @DrawableRes
+    private final int photoRes;
 
     public Personality(
             String id,
@@ -21,7 +25,8 @@ public class Personality {
             String summary,
             String quote,
             String initials,
-            int badgeColorRes
+            int badgeColorRes,
+            @DrawableRes int photoRes
     ) {
         this.id = id;
         this.name = name;
@@ -32,6 +37,7 @@ public class Personality {
         this.quote = quote;
         this.initials = initials;
         this.badgeColorRes = badgeColorRes;
+        this.photoRes = photoRes;
     }
 
     public String getId() {
@@ -68,5 +74,10 @@ public class Personality {
 
     public int getBadgeColorRes() {
         return badgeColorRes;
+    }
+
+    @DrawableRes
+    public int getPhotoRes() {
+        return photoRes;
     }
 }

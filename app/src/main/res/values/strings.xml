@@ -120,6 +120,8 @@
     <string name="section_personalities">Historical Figures</string>
     <string name="format_results_count">%1$d found</string>
     <string name="format_role_era">%1$s · %2$s</string>
+    <string name="format_quote">\"%1$s\"</string>
+    <string name="cd_personality_photo">Personality portrait</string>
     <string name="cd_toggle_favorite">Toggle favorite</string>
     <string name="msg_favorite_added">Saved %1$s to Favorites</string>
     <string name="msg_favorite_removed">Removed %1$s from Favorites</string>

@@ -21,32 +21,32 @@ public class ArchiveFilterTest {
                 new Personality(
                         "ada", "Ada Lovelace", "Mathematician", "1815 - 1852",
                         ArchiveStore.CATEGORY_SCIENTISTS, "First algorithm pioneer.",
-                        "Quote", "AL", 0
+                        "Quote", "AL", 0, 0
                 ),
                 new Personality(
                         "tagore", "Rabindranath Tagore", "Poet", "1861 - 1941",
                         ArchiveStore.CATEGORY_WRITERS, "Nobel laureate in literature.",
-                        "Quote", "RT", 0
+                        "Quote", "RT", 0, 0
                 ),
                 new Personality(
                         "kalam", "A. P. J. Abdul Kalam", "President", "1931 - 2015",
                         ArchiveStore.CATEGORY_INDIAN_LEADERS, "Aerospace scientist and leader.",
-                        "Quote", "AK", 0
+                        "Quote", "AK", 0, 0
                 ),
                 new Personality(
                         "gandhi", "Mahatma Gandhi", "Freedom Leader", "1869 - 1948",
                         ArchiveStore.CATEGORY_FREEDOM_FIGHTERS, "Led nonviolent independence movement.",
-                        "Quote", "MG", 0
+                        "Quote", "MG", 0, 0
                 ),
                 new Personality(
                         "phule", "Savitribai Phule", "Reformer", "1831 - 1897",
                         ArchiveStore.CATEGORY_SOCIAL_REFORMERS, "Champion of women's education.",
-                        "Quote", "SP", 0
+                        "Quote", "SP", 0, 0
                 ),
                 new Personality(
                         "mandela", "Nelson Mandela", "President", "1918 - 2013",
                         ArchiveStore.CATEGORY_WORLD_LEADERS, "Anti-apartheid leader and statesman.",
-                        "Quote", "NM", 0
+                        "Quote", "NM", 0, 0
                 )
         );
     }

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_lg">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/iv_detail_portrait"
+            android:layout_width="@dimen/portrait_detail_size"
+            android:layout_height="@dimen/portrait_detail_size"
+            android:contentDescription="@string/cd_personality_photo"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Persona.Portrait"
+            app:strokeColor="@color/persona_secondary"
+            app:strokeWidth="2dp"
+            tools:src="@drawable/portrait_apj_kalam" />
+
+        <TextView
+            android:id="@+id/tv_detail_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Persona.Headline"
+            tools:text="A. P. J. Abdul Kalam" />
+
+        <TextView
+            android:id="@+id/tv_detail_role_era"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Persona.Caption"
+            tools:text="Aerospace Scientist &amp; President · 1931 – 2015" />
+
+        <TextView
+            android:id="@+id/tv_detail_category"
+            style="@style/Widget.Persona.Badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            tools:text="INDIAN LEADERS" />
+
+        <ImageView
+            android:layout_width="180dp"
+            android:layout_height="@dimen/divider_height"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_ornament_divider" />
+
+        <TextView
+            android:id="@+id/tv_detail_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Persona.Body"
+            tools:text="Known as the People's President, inspiring millions through science, humility, and education." />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Persona.Card.Elevated"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md">
+
+            <TextView
+                android:id="@+id/tv_detail_quote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:padding="@dimen/spacing_md"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="14sp"
+                android:textStyle="italic"
+                tools:text="&quot;Dream, dream, dream.&quot;" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</ScrollView>

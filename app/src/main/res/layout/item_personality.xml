@@ -10,80 +10,96 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:padding="@dimen/spacing_md">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+        <!-- Framed Portrait Photograph -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/iv_portrait"
+            android:layout_width="@dimen/portrait_thumb_size"
+            android:layout_height="@dimen/portrait_thumb_size"
+            android:contentDescription="@string/cd_personality_photo"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Persona.Portrait"
+            app:strokeColor="@color/persona_secondary"
+            app:strokeWidth="1.5dp"
+            tools:src="@drawable/portrait_apj_kalam" />
 
-            <TextView
-                android:id="@+id/tv_initials"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_monogram_badge"
-                android:fontFamily="serif"
-                android:gravity="center"
-                android:textColor="@color/persona_ivory"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                tools:text="AL" />
+        <!-- Text Content -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_md"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/tv_name"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textAppearance="@style/TextAppearance.Persona.Title"
-                    tools:text="Ada Lovelace" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tv_role_era"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textAppearance="@style/TextAppearance.Persona.Caption"
-                    tools:text="Mathematician · 1815 – 1852" />
+                    <TextView
+                        android:id="@+id/tv_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Persona.Title"
+                        tools:text="A. P. J. Abdul Kalam" />
+
+                    <TextView
+                        android:id="@+id/tv_role_era"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Persona.Caption"
+                        tools:text="President · 1931 – 2015" />
+
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btn_favorite"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_toggle_favorite"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_favorite_outline"
+                    app:tint="?attr/colorPrimary" />
 
             </LinearLayout>
 
-            <ImageButton
-                android:id="@+id/btn_favorite"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/cd_toggle_favorite"
-                android:padding="10dp"
-                android:src="@drawable/ic_favorite_outline"
-                app:tint="?attr/colorPrimary" />
+            <TextView
+                android:id="@+id/tv_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="@style/TextAppearance.Persona.Body"
+                android:textSize="13sp"
+                tools:text="Known as the People's President, inspiring millions through science and education." />
+
+            <TextView
+                android:id="@+id/tv_category_tag"
+                style="@style/Widget.Persona.EraChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:textSize="11sp"
+                tools:text="Indian Leaders" />
 
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/tv_summary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_sm"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textAppearance="@style/TextAppearance.Persona.Body"
-            tools:text="Wrote the first published algorithm intended for the Analytical Engine." />
-
-        <TextView
-            android:id="@+id/tv_category_tag"
-            style="@style/Widget.Persona.EraChip"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_sm"
-            tools:text="Scientists" />
 
     </LinearLayout>
 
