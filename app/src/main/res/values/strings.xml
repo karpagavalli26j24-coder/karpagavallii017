@@ -156,6 +156,11 @@
     <string name="label_birth_date">Birth Date</string>
     <string name="label_death_date">Death Date</string>
     <string name="section_overview">Overview</string>
+    <string name="section_biography">Full Biography</string>
+    <string name="section_early_life">Early Life</string>
+    <string name="section_education">Education</string>
+    <string name="section_achievements">Major Achievements</string>
+    <string name="section_contributions">Key Contributions</string>
     <string name="section_historical_importance">Historical Importance</string>
     <string name="section_quote">Memorable Quote</string>
     <string name="action_save_favorite">Save to Favorites</string>

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.example.persona.R;
+import com.example.persona.models.Biography;
 import com.example.persona.models.CategoryItem;
 import com.example.persona.models.LearningModule;
 import com.example.persona.models.Personality;
@@ -57,6 +58,10 @@ public class ArchiveStore {
             }
         }
         return null;
+    }
+
+    public Biography getBiography(String personalityId) {
+        return BiographyData.getById(personalityId);
     }
 
     public List<LearningModule> getLearningModules() {

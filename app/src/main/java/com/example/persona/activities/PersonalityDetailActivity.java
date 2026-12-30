@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.persona.R;
 import com.example.persona.database.ArchiveStore;
+import com.example.persona.models.Biography;
 import com.example.persona.models.Personality;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
@@ -70,6 +71,10 @@ public class PersonalityDetailActivity extends AppCompatActivity {
         TextView tvBirthDate = findViewById(R.id.tv_birth_date);
         TextView tvDeathDate = findViewById(R.id.tv_death_date);
         TextView tvSummary = findViewById(R.id.tv_profile_summary);
+        TextView tvEarlyLife = findViewById(R.id.tv_early_life);
+        TextView tvEducation = findViewById(R.id.tv_education);
+        TextView tvAchievements = findViewById(R.id.tv_achievements);
+        TextView tvContributions = findViewById(R.id.tv_contributions);
         TextView tvImportance = findViewById(R.id.tv_historical_importance);
         TextView tvQuote = findViewById(R.id.tv_profile_quote);
 
@@ -81,7 +86,18 @@ public class PersonalityDetailActivity extends AppCompatActivity {
         tvBirthDate.setText(personality.getBirthDate());
         tvDeathDate.setText(personality.getDeathDate());
         tvSummary.setText(personality.getSummary());
-        tvImportance.setText(personality.getHistoricalImportance());
+
+        Biography biography = archiveStore.getBiography(personality.getId());
+        if (biography != null) {
+            tvEarlyLife.setText(biography.getEarlyLife());
+            tvEducation.setText(biography.getEducation());
+            tvAchievements.setText(biography.getAchievements());
+            tvContributions.setText(biography.getContributions());
+            tvImportance.setText(biography.getHistoricalImportance());
+        } else {
+            tvImportance.setText(personality.getHistoricalImportance());
+        }
+
         tvQuote.setText(getString(R.string.format_quote, personality.getQuote()));
     }
 

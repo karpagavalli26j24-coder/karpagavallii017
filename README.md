@@ -77,7 +77,8 @@ app/src/main/
 ### Personality List & Details (Phase 12 & 13)
 - **RecyclerView Cards (`item_personality.xml` / `PersonalityAdapter`):** Displays each historical personality with a rounded gold-framed **portrait illustration** (`ShapeableImageView`), serif **name**, role & era, **short description**, category chip, and favorite bookmark button.
 - **18 Offline Portrait Assets (`res/drawable-nodpi/portrait_*.png`):** Bundled locally so every personality loads instantaneously offline with zero broken URLs.
-- **Detailed Personality Profile (`PersonalityDetailActivity` / `activity_personality_detail.xml`):** Dedicated full-screen profile showing the enlarged portrait, **name**, role, category badge, **birth date** and **death date** cards, **overview**, **historical importance**, **memorable quote**, synced **Save to Favorites** toggle, and **Share Profile** action.
+- **Detailed Personality Profile & Biography (`PersonalityDetailActivity` / `activity_personality_detail.xml`):** Dedicated full-screen profile showing the enlarged portrait, **name**, role, category badge, **birth date** and **death date** cards, **overview**, full **biography** (`Biography` / `BiographyData` covering **Early Life**, **Education**, **Major Achievements**, **Key Contributions**, and **Historical Importance** for all 18 figures), **memorable quote**, synced **Save to Favorites** toggle, and **Share Profile** action.
+- **Biography Unit Tests:** `BiographyDataTest` validates that all 18 biographies contain complete, non-empty sections.
 
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.
