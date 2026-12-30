@@ -24,15 +24,22 @@ app/src/main/
 │   └── database/            # Local database & persistence classes
 └── res/
     ├── anim/                # View / transition animations
-    ├── color/               # Color state lists
-    ├── drawable/            # Vector & shape drawables (ic_persona_mark, launcher layers)
+    ├── color/               # Color state lists (persona_button_tint.xml)
+    ├── drawable/            # Historical vector icons, dividers & badge shapes
     ├── layout/              # XML screen & item layouts (activity_main.xml)
     ├── menu/                # Toolbar & navigation menus
     ├── mipmap-*/            # Adaptive & density launcher icons
-    ├── values/              # colors.xml, dimens.xml, strings.xml, themes.xml
-    ├── values-night/        # Dark theme overrides
+    ├── values/              # colors.xml, dimens.xml, strings.xml, styles.xml, themes.xml
+    ├── values-night/        # Dark theme overrides (Candlelit Archive)
     └── xml/                 # Backup & data extraction rules
 ```
+
+### App Theme (Phase 3 — Modern Historical)
+- **Light Mode (Parchment & Antique Bronze):** Royal Burgundy (`#6B2737`), Antique Gold (`#B5842A`), Archive Teal (`#2C4A52`), Aged Parchment (`#F8F3E8`), Ivory Vellum (`#FFFDF7`)
+- **Dark Mode (Candlelit Archive):** Antiqued Rose (`#E3A2B0`), Gilded Gold (`#E2BD6B`), Muted Archive Teal (`#8FB7C2`), Espresso Obsidian (`#16120E`), Dark Walnut (`#1E1813`)
+- **Typography:** Serif display/headline/title styles paired with clean sans-serif body/caption/overline styles in `res/values/styles.xml`
+- **Icons & Ornaments:** `ic_persona_mark`, `ic_scroll`, `ic_quill`, `ic_compass`, `ic_hourglass`, `ic_bookmark`, `ic_ornament_divider`
+- **Reusable Styles:** `Widget.Persona.Card`, `Widget.Persona.Card.Elevated`, `Widget.Persona.Button.Primary`, `Widget.Persona.Button.Outlined`, `Widget.Persona.Button.Text`, `Widget.Persona.Badge`, `Widget.Persona.IconBadge`
 
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.

@@ -1,4 +1,24 @@
 <resources>
     <string name="app_name">persona</string>
-    <string name="phase_one_subtitle">Native Android app powered by Java &amp; XML</string>
+    <string name="theme_eyebrow">HISTORICAL EDITION</string>
+    <string name="phase_one_subtitle">Timeless stories crafted in a modern archival design</string>
+
+    <string name="section_icons">Archive Iconography</string>
+    <string name="section_palette">Color Palette</string>
+
+    <string name="label_scroll">Scroll</string>
+    <string name="label_quill">Quill</string>
+    <string name="label_compass">Compass</string>
+    <string name="label_hourglass">Era</string>
+
+    <string name="swatch_burgundy">Burgundy</string>
+    <string name="swatch_gold">Antique Gold</string>
+    <string name="swatch_teal">Archive Teal</string>
+    <string name="swatch_parchment">Parchment</string>
+
+    <string name="action_explore">Explore Theme</string>
+    <string name="action_details">Style Guide</string>
+
+    <string name="msg_explore">Historical theme is active and ready.</string>
+    <string name="msg_details">Uses serif headings, parchment surfaces, and antique gold accents.</string>
 </resources>

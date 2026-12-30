@@ -5,6 +5,12 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,32a10,10 0,1 1,0 20a10,10 0,1 1,0 -20zM36,72c0,-9.94 8.06,-15 18,-15s18,5.06 18,15v2H36v-2z" />
+        android:fillColor="@color/persona_gold_ring"
+        android:pathData="M54,23l3,3 -3,3 -3,-3z" />
+    <path
+        android:fillColor="@color/persona_ivory"
+        android:pathData="M54,34a10,10 0,1 1,0 20a10,10 0,1 1,0 -20zM36,72c0,-9.5 8,-14.5 18,-14.5s18,5 18,14.5v2H36v-2z" />
+    <path
+        android:fillColor="@color/persona_gold_ring"
+        android:pathData="M43,78h22v2h-22z" />
 </vector>

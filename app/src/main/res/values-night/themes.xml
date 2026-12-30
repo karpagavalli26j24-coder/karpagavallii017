@@ -1,9 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Base.Theme.Persona" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand & Accents (Candlelit Archive) -->
         <item name="colorPrimary">@color/persona_primary_dark</item>
         <item name="colorOnPrimary">@color/persona_on_primary_dark</item>
-        <item name="colorSecondary">@color/persona_secondary</item>
+        <item name="colorPrimaryContainer">@color/persona_primary_container_dark</item>
+        <item name="colorOnPrimaryContainer">@color/persona_on_primary_container_dark</item>
+
+        <item name="colorSecondary">@color/persona_secondary_dark</item>
+        <item name="colorOnSecondary">@color/persona_on_secondary_dark</item>
+        <item name="colorSecondaryContainer">@color/persona_secondary_container_dark</item>
+        <item name="colorOnSecondaryContainer">@color/persona_on_secondary_container_dark</item>
+
+        <item name="colorTertiary">@color/persona_tertiary_dark</item>
+        <item name="colorOnTertiary">@color/persona_on_tertiary_dark</item>
+        <item name="colorTertiaryContainer">@color/persona_tertiary_container_dark</item>
+        <item name="colorOnTertiaryContainer">@color/persona_on_tertiary_container_dark</item>
+
+        <!-- Surfaces & Ink -->
         <item name="android:colorBackground">@color/persona_background_dark</item>
         <item name="colorSurface">@color/persona_surface_dark</item>
+        <item name="colorSurfaceVariant">@color/persona_surface_variant_dark</item>
+        <item name="colorOnSurface">@color/persona_on_surface_dark</item>
+        <item name="colorOnSurfaceVariant">@color/persona_on_surface_variant_dark</item>
+        <item name="colorOutline">@color/persona_outline_dark</item>
+        <item name="colorOutlineVariant">@color/persona_outline_variant_dark</item>
+
+        <!-- Default Typography & Component Themes -->
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="materialCardViewStyle">@style/Widget.Persona.Card</item>
+        <item name="materialButtonStyle">@style/Widget.Persona.Button.Primary</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Persona.Button.Outlined</item>
+
+        <!-- Window Appearance -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

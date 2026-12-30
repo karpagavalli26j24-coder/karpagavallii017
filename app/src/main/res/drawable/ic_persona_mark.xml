@@ -1,13 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="72dp"
-    android:height="72dp"
-    android:viewportWidth="72"
-    android:viewportHeight="72">
+    android:width="88dp"
+    android:height="88dp"
+    android:viewportWidth="88"
+    android:viewportHeight="88">
+    <!-- Outer gilded seal ring -->
+    <path
+        android:fillColor="@color/persona_secondary"
+        android:pathData="M44,2a42,42 0,1 1,0 84a42,42 0,1 1,0 -84z" />
+    <!-- Inner burgundy wax medallion -->
     <path
         android:fillColor="@color/persona_primary"
-        android:pathData="M36,0L36,0A36,36 0,0 1,72 36L72,36A36,36 0,0 1,36 72L36,72A36,36 0,0 1,0 36L0,36A36,36 0,0 1,36 0z" />
+        android:pathData="M44,6a38,38 0,1 1,0 76a38,38 0,1 1,0 -76z" />
+    <!-- Delicate inner gold ring -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M36,20a8,8 0,1 1,0 16a8,8 0,1 1,0 -16zM22,52c0,-7.73 6.27,-12 14,-12s14,4.27 14,12v2H22v-2z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M44,11a33,33 0,1 1,0 66a33,33 0,1 1,0 -66z"
+        android:strokeWidth="1.2"
+        android:strokeColor="@color/persona_gold_ring" />
+    <!-- Top diamond ornament -->
+    <path
+        android:fillColor="@color/persona_gold_ring"
+        android:pathData="M44,14l3,3 -3,3 -3,-3z" />
+    <!-- Classic bust silhouette in ivory -->
+    <path
+        android:fillColor="@color/persona_ivory"
+        android:pathData="M44,25a9,9 0,1 1,0 18a9,9 0,1 1,0 -18zM28,61c0,-8.5 7.2,-13.5 16,-13.5s16,5 16,13.5v2H28v-2z" />
+    <!-- Bottom laurel accent bar -->
+    <path
+        android:fillColor="@color/persona_gold_ring"
+        android:pathData="M34,67h20v1.8h-20z" />
 </vector>
