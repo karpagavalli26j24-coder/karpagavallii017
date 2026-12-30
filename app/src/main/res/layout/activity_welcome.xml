@@ -17,50 +17,112 @@
         android:paddingHorizontal="@dimen/spacing_lg"
         android:paddingVertical="@dimen/spacing_xl">
 
-        <TextView
-            style="@style/Widget.Persona.Badge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:text="@string/theme_eyebrow" />
-
-        <ImageView
-            android:id="@+id/welcome_logo"
-            android:layout_width="@dimen/logo_size"
-            android:layout_height="@dimen/logo_size"
-            android:layout_marginTop="@dimen/spacing_lg"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/ic_persona_mark" />
-
-        <TextView
-            android:id="@+id/welcome_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:gravity="center"
-            android:text="@string/welcome_title"
-            android:textAppearance="@style/TextAppearance.Persona.Headline" />
-
-        <ImageView
+        <!-- Hero Section -->
+        <LinearLayout
+            android:id="@+id/welcome_hero"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/divider_height"
-            android:layout_marginHorizontal="@dimen/spacing_xl"
-            android:layout_marginTop="@dimen/spacing_sm"
-            android:importantForAccessibility="no"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_ornament_divider" />
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/welcome_subtitle"
-            android:layout_width="wrap_content"
+            <TextView
+                style="@style/Widget.Persona.Badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:text="@string/welcome_eyebrow" />
+
+            <ImageView
+                android:id="@+id/welcome_logo"
+                android:layout_width="@dimen/logo_size"
+                android:layout_height="@dimen/logo_size"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_persona_mark" />
+
+            <TextView
+                android:id="@+id/welcome_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/welcome_title"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/divider_height"
+                android:layout_marginHorizontal="@dimen/spacing_xl"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_ornament_divider" />
+
+            <TextView
+                android:id="@+id/welcome_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:gravity="center"
+                android:text="@string/welcome_subtitle"
+                android:textAppearance="@style/TextAppearance.Persona.Subtitle" />
+
+        </LinearLayout>
+
+        <!-- Historical Category Chips -->
+        <HorizontalScrollView
+            android:id="@+id/welcome_chips"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md"
-            android:gravity="center"
-            android:text="@string/welcome_subtitle"
-            android:textAppearance="@style/TextAppearance.Persona.Subtitle" />
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Widget.Persona.EraChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/spacing_xs"
+                    android:text="@string/chip_leaders" />
+
+                <TextView
+                    style="@style/Widget.Persona.EraChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/spacing_xs"
+                    android:text="@string/chip_scholars" />
+
+                <TextView
+                    style="@style/Widget.Persona.EraChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/spacing_xs"
+                    android:text="@string/chip_scientists" />
+
+                <TextView
+                    style="@style/Widget.Persona.EraChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:text="@string/chip_artists" />
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
 
         <!-- Highlights Card -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/welcome_card"
             style="@style/Widget.Persona.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -72,7 +134,7 @@
                 android:orientation="vertical"
                 android:padding="@dimen/spacing_lg">
 
-                <!-- Feature 1 -->
+                <!-- Feature 1: Biographies -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -106,7 +168,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Feature 2 -->
+                <!-- Feature 2: Quotes -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -141,7 +203,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Feature 3 -->
+                <!-- Feature 3: Eras & Timelines -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -185,12 +247,21 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
+        <TextView
+            android:id="@+id/welcome_footer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:gravity="center"
+            android:text="@string/welcome_footer_note"
+            android:textAppearance="@style/TextAppearance.Persona.Caption" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_get_started"
             style="@style/Widget.Persona.Button.Primary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginTop="@dimen/spacing_sm"
             android:text="@string/action_get_started"
             app:icon="@drawable/ic_compass"
             app:iconGravity="textStart"

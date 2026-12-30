@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,7 +30,21 @@ public class WelcomeActivity extends AppCompatActivity {
             return insets;
         });
 
+        startEntryAnimations();
         findViewById(R.id.btn_get_started).setOnClickListener(v -> openMainScreen());
+    }
+
+    private void startEntryAnimations() {
+        Animation logoAnim = AnimationUtils.loadAnimation(this, R.anim.splash_logo_in);
+        Animation contentAnim = AnimationUtils.loadAnimation(this, R.anim.splash_text_in);
+
+        findViewById(R.id.welcome_logo).startAnimation(logoAnim);
+        findViewById(R.id.welcome_title).startAnimation(contentAnim);
+        findViewById(R.id.welcome_subtitle).startAnimation(contentAnim);
+        findViewById(R.id.welcome_chips).startAnimation(contentAnim);
+        findViewById(R.id.welcome_card).startAnimation(contentAnim);
+        findViewById(R.id.welcome_footer).startAnimation(contentAnim);
+        findViewById(R.id.btn_get_started).startAnimation(contentAnim);
     }
 
     @SuppressWarnings("deprecation")

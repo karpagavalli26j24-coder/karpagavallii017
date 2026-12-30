@@ -41,10 +41,10 @@ app/src/main/
 - **Icons & Ornaments:** `ic_persona_mark`, `ic_scroll`, `ic_quill`, `ic_compass`, `ic_hourglass`, `ic_bookmark`, `ic_ornament_divider`
 - **Reusable Styles:** `Widget.Persona.Card`, `Widget.Persona.Card.Elevated`, `Widget.Persona.Button.Primary`, `Widget.Persona.Button.Outlined`, `Widget.Persona.Button.Text`, `Widget.Persona.Badge`, `Widget.Persona.IconBadge`
 
-### Splash & Welcome Flow (Phase 4)
+### Splash & Welcome Flow (Phase 4 & 5)
 - **Splash Screen (`SplashActivity` / `activity_splash.xml`):** Launch screen with `Theme.Persona.Splash` (prevents white flash), animated crest logo (`splash_logo_in.xml`), serif app name, ornamental divider, and tagline (`splash_text_in.xml`).
 - **Smooth Navigation:** Automatically transitions after 2 seconds to `WelcomeActivity` with a cross-fade (`fade_in.xml` / `fade_out.xml`) and cleans up callbacks in `onDestroy()`.
-- **Welcome Screen (`WelcomeActivity` / `activity_welcome.xml`):** Historical welcome screen highlighting key app pillars and a **Get Started** button navigating smoothly to `MainActivity`.
+- **Welcome Screen (`WelcomeActivity` / `activity_welcome.xml`):** Introduces `persona` as a historical personalities archive with crest emblem, serif headline, category chips (`Leaders`, `Scholars`, `Scientists`, `Artists`), three highlights (**Inspiring Biographies**, **Timeless Quotes**, **Eras & Timelines**), entry animations, and a **Get Started** button transitioning smoothly to `MainActivity`.
 
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.

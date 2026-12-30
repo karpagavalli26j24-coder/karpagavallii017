@@ -113,4 +113,14 @@
         <item name="android:padding">13dp</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
+
+    <style name="Widget.Persona.EraChip" parent="">
+        <item name="android:background">@drawable/bg_era_chip</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Persona.Caption</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
 </resources>
