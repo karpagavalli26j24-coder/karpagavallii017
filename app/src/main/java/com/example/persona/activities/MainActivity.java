@@ -1,18 +1,79 @@
 package com.example.persona.activities;
 
+import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.persona.R;
+import com.example.persona.adapter.LearningAdapter;
+import com.example.persona.adapter.PersonalityAdapter;
+import com.example.persona.database.ArchiveStore;
+import com.example.persona.database.AuthManager;
+import com.example.persona.models.LearningModule;
+import com.example.persona.models.Personality;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputEditText;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 public class MainActivity extends AppCompatActivity {
+
+    private AuthManager authManager;
+    private ArchiveStore archiveStore;
+
+    private View rootView;
+    private View tabHome;
+    private View tabFavorites;
+    private View tabLearning;
+    private View tabProfile;
+    private BottomNavigationView bottomNav;
+
+    // Home views
+    private TextView tvWelcomeGreeting;
+    private TextView tvResultsCount;
+    private View cardHomeEmpty;
+    private TextInputEditText etSearch;
+    private ChipGroup chipGroupCategories;
+    private PersonalityAdapter homeAdapter;
+
+    // Favorites views
+    private View cardFavoritesEmpty;
+    private PersonalityAdapter favoritesAdapter;
+
+    // Learning views
+    private TextView tvLearningProgress;
+    private LinearProgressIndicator progressLearning;
+    private LearningAdapter learningAdapter;
+
+    // Profile views
+    private TextView tvProfileInitials;
+    private TextView tvProfileName;
+    private TextView tvProfileEmail;
+    private TextView tvStatFavorites;
+    private TextView tvStatLessons;
+
+    private List<Personality> allPersonalities;
+    private List<LearningModule> allLearningModules;
+    private String selectedCategory = ArchiveStore.CATEGORY_ALL;
+    private String currentQuery = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,18 +81,262 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        View rootView = findViewById(R.id.main);
+        authManager = new AuthManager(this);
+        archiveStore = new ArchiveStore(this);
+        allPersonalities = archiveStore.getAllPersonalities();
+        allLearningModules = archiveStore.getLearningModules();
+
+        rootView = findViewById(R.id.main);
+        bottomNav = findViewById(R.id.bottom_navigation);
+
         ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+            bottomNav.setPadding(0, 0, 0, systemBars.bottom);
             return insets;
         });
 
-        findViewById(R.id.btn_explore).setOnClickListener(
-                v -> Snackbar.make(rootView, R.string.msg_explore, Snackbar.LENGTH_SHORT).show()
+        bindViews();
+        setupRecyclerViews();
+        setupListeners();
+        populateUserHeader();
+        refreshAllTabs();
+    }
+
+    private void bindViews() {
+        tabHome = findViewById(R.id.tab_home);
+        tabFavorites = findViewById(R.id.tab_favorites);
+        tabLearning = findViewById(R.id.tab_learning);
+        tabProfile = findViewById(R.id.tab_profile);
+
+        tvWelcomeGreeting = findViewById(R.id.tv_welcome_greeting);
+        tvResultsCount = findViewById(R.id.tv_results_count);
+        cardHomeEmpty = findViewById(R.id.card_home_empty);
+        etSearch = findViewById(R.id.et_search);
+        chipGroupCategories = findViewById(R.id.chip_group_categories);
+
+        cardFavoritesEmpty = findViewById(R.id.card_favorites_empty);
+
+        tvLearningProgress = findViewById(R.id.tv_learning_progress);
+        progressLearning = findViewById(R.id.progress_learning);
+
+        tvProfileInitials = findViewById(R.id.tv_profile_initials);
+        tvProfileName = findViewById(R.id.tv_profile_name);
+        tvProfileEmail = findViewById(R.id.tv_profile_email);
+        tvStatFavorites = findViewById(R.id.tv_stat_favorites);
+        tvStatLessons = findViewById(R.id.tv_stat_lessons);
+    }
+
+    private void setupRecyclerViews() {
+        PersonalityAdapter.OnPersonalityActionListener personalityListener =
+                new PersonalityAdapter.OnPersonalityActionListener() {
+                    @Override
+                    public void onFavoriteClicked(Personality personality) {
+                        boolean added = archiveStore.toggleFavorite(personality.getId());
+                        int msgRes = added ? R.string.msg_favorite_added : R.string.msg_favorite_removed;
+                        Snackbar.make(rootView, getString(msgRes, personality.getName()), Snackbar.LENGTH_SHORT).show();
+                        refreshHomeList();
+                        refreshFavoritesList();
+                        refreshProfileStats();
+                    }
+
+                    @Override
+                    public void onCardClicked(Personality personality) {
+                        showPersonalityDialog(personality);
+                    }
+                };
+
+        homeAdapter = new PersonalityAdapter(personalityListener);
+        RecyclerView rvHome = findViewById(R.id.rv_personalities);
+        rvHome.setLayoutManager(new LinearLayoutManager(this));
+        rvHome.setAdapter(homeAdapter);
+
+        favoritesAdapter = new PersonalityAdapter(personalityListener);
+        RecyclerView rvFavorites = findViewById(R.id.rv_favorites);
+        rvFavorites.setLayoutManager(new LinearLayoutManager(this));
+        rvFavorites.setAdapter(favoritesAdapter);
+
+        learningAdapter = new LearningAdapter(module -> {
+            archiveStore.toggleLessonCompleted(module.getId());
+            refreshLearningList();
+            refreshProfileStats();
+        });
+        RecyclerView rvLearning = findViewById(R.id.rv_learning);
+        rvLearning.setLayoutManager(new LinearLayoutManager(this));
+        rvLearning.setAdapter(learningAdapter);
+    }
+
+    private void setupListeners() {
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            tabHome.setVisibility(id == R.id.nav_home ? View.VISIBLE : View.GONE);
+            tabFavorites.setVisibility(id == R.id.nav_favorites ? View.VISIBLE : View.GONE);
+            tabLearning.setVisibility(id == R.id.nav_learning ? View.VISIBLE : View.GONE);
+            tabProfile.setVisibility(id == R.id.nav_profile ? View.VISIBLE : View.GONE);
+            return true;
+        });
+
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                currentQuery = s == null ? "" : s.toString();
+                refreshHomeList();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        chipGroupCategories.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty()) {
+                selectedCategory = ArchiveStore.CATEGORY_ALL;
+            } else {
+                selectedCategory = mapChipIdToCategory(checkedIds.get(0));
+            }
+            refreshHomeList();
+        });
+
+        findViewById(R.id.btn_browse_home).setOnClickListener(
+                v -> bottomNav.setSelectedItemId(R.id.nav_home)
         );
-        findViewById(R.id.btn_details).setOnClickListener(
-                v -> Snackbar.make(rootView, R.string.msg_details, Snackbar.LENGTH_LONG).show()
+        findViewById(R.id.btn_logout).setOnClickListener(v -> confirmLogout());
+    }
+
+    private void populateUserHeader() {
+        String name = getIntent().getStringExtra("user_name");
+        if (name == null || name.trim().isEmpty()) {
+            name = authManager.getCurrentUserName();
+        }
+        String email = getIntent().getStringExtra("user_email");
+        if (email == null || email.trim().isEmpty()) {
+            email = authManager.getCurrentUserEmail();
+        }
+
+        if (name == null || name.trim().isEmpty()) {
+            name = AuthManager.DEMO_NAME;
+        }
+        if (email == null || email.trim().isEmpty()) {
+            email = AuthManager.DEMO_EMAIL;
+        }
+
+        String firstName = name.trim().split("\\s+")[0];
+        tvWelcomeGreeting.setText(getString(R.string.home_greeting_named, firstName));
+        tvProfileName.setText(name);
+        tvProfileEmail.setText(email);
+        tvProfileInitials.setText(buildInitials(name));
+    }
+
+    private void refreshAllTabs() {
+        refreshHomeList();
+        refreshFavoritesList();
+        refreshLearningList();
+        refreshProfileStats();
+    }
+
+    private void refreshHomeList() {
+        List<Personality> filtered = ArchiveStore.filterPersonalities(
+                allPersonalities, selectedCategory, currentQuery
         );
+        homeAdapter.submitData(filtered, archiveStore.getFavoriteIds());
+        tvResultsCount.setText(getString(R.string.format_results_count, filtered.size()));
+        cardHomeEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    private void refreshFavoritesList() {
+        List<Personality> favorites = archiveStore.getFavoritePersonalities();
+        favoritesAdapter.submitData(favorites, archiveStore.getFavoriteIds());
+        cardFavoritesEmpty.setVisibility(favorites.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    private void refreshLearningList() {
+        Set<String> completed = archiveStore.getCompletedLessonIds();
+        learningAdapter.submitData(allLearningModules, completed);
+        int total = allLearningModules.size();
+        int done = completed.size();
+        tvLearningProgress.setText(getString(R.string.format_learning_progress, done, total));
+        int percent = total == 0 ? 0 : Math.round((done * 100f) / total);
+        progressLearning.setProgressCompat(percent, true);
+    }
+
+    private void refreshProfileStats() {
+        tvStatFavorites.setText(String.valueOf(archiveStore.getFavoriteIds().size()));
+        tvStatLessons.setText(String.valueOf(archiveStore.getCompletedLessonIds().size()));
+    }
+
+    private void showPersonalityDialog(Personality p) {
+        String message = p.getRole() + "\n" + p.getEra()
+                + "\n\n" + p.getSummary()
+                + "\n\n\"" + p.getQuote() + "\"";
+        boolean isFav = archiveStore.isFavorite(p.getId());
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(p.getName())
+                .setMessage(message)
+                .setPositiveButton(R.string.action_ok, null)
+                .setNeutralButton(
+                        isFav ? R.string.nav_favorites : R.string.cd_toggle_favorite,
+                        (dialog, which) -> {
+                            archiveStore.toggleFavorite(p.getId());
+                            refreshHomeList();
+                            refreshFavoritesList();
+                            refreshProfileStats();
+                        }
+                )
+                .show();
+    }
+
+    private void confirmLogout() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_sign_out_title)
+                .setMessage(R.string.dialog_sign_out_message)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_sign_out, (dialog, which) -> performLogout())
+                .show();
+    }
+
+    @SuppressWarnings("deprecation")
+    private void performLogout() {
+        authManager.logout();
+        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(
+                    OVERRIDE_TRANSITION_OPEN,
+                    R.anim.fade_in,
+                    R.anim.fade_out
+            );
+        } else {
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        }
+    }
+
+    private static String mapChipIdToCategory(int chipId) {
+        if (chipId == R.id.chip_leaders) {
+            return ArchiveStore.CATEGORY_LEADERS;
+        } else if (chipId == R.id.chip_scholars) {
+            return ArchiveStore.CATEGORY_SCHOLARS;
+        } else if (chipId == R.id.chip_scientists) {
+            return ArchiveStore.CATEGORY_SCIENTISTS;
+        } else if (chipId == R.id.chip_artists) {
+            return ArchiveStore.CATEGORY_ARTISTS;
+        }
+        return ArchiveStore.CATEGORY_ALL;
+    }
+
+    private static String buildInitials(String name) {
+        String[] parts = name.trim().split("\\s+");
+        if (parts.length >= 2 && !parts[0].isEmpty() && !parts[1].isEmpty()) {
+            return ("" + parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase(Locale.US);
+        }
+        if (parts.length == 1 && !parts[0].isEmpty()) {
+            int end = Math.min(2, parts[0].length());
+            return parts[0].substring(0, end).toUpperCase(Locale.US);
+        }
+        return "P";
     }
 }

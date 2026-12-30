@@ -60,6 +60,14 @@ app/src/main/
 - **Account Recovery (`ForgotPasswordActivity` / `activity_forgot_password.xml`):** Two-step offline recovery flow — (1) validates the email format and checks account existence, then generates a 6-digit recovery code (displayed for offline testing); (2) verifies the code, validates the new password and confirmation, and updates the salted SHA-256 hash via `AuthManager.resetPassword()`.
 - **Polish:** Prefills any email entered on `LoginActivity`, supports **Resend Code**, and returns cleanly to sign in after reset.
 
+### Home Dashboards (Phase 9)
+- **Bottom Navigation (`MainActivity` / `activity_main.xml` / `bottom_nav_menu.xml`):** Smooth 4-tab dashboard hosting **Home**, **Favorites**, **Learning**, and **Profile** screens (`layout_tab_*.xml`).
+- **Home (`layout_tab_home.xml`):** Personalized welcome greeting, live **Search Bar**, interactive **Category** filter chips (`All`, `Leaders`, `Scholars`, `Scientists`, `Artists`), featured **Quote of the Day**, and historical personalities RecyclerView (`PersonalityAdapter`) with detail quote dialog and bookmark toggle.
+- **Favorites (`layout_tab_favorites.xml`):** Persisted bookmarked personalities with empty state and quick action back to Home.
+- **Learning (`layout_tab_learning.xml`):** Curated historical reading journeys (`LearningAdapter`) with animated progress indicator and persistent completion state.
+- **Profile (`layout_tab_profile.xml`):** User monogram avatar, name, email, live Favorites/Completed stats, app summary, and **Sign Out** confirmation returning to `LoginActivity`.
+- **Models & Data (`models/`, `database/ArchiveStore.java`):** `Personality` and `LearningModule` models with search/category filtering unit-tested by `ArchiveFilterTest`.
+
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.
 2. Choose this repository folder containing `settings.gradle.kts`.

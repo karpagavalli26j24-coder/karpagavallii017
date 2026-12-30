@@ -95,4 +95,50 @@
     <string name="msg_code_resent">A new recovery code has been sent: %1$s</string>
     <string name="msg_password_reset_success">Password updated successfully. You can now sign in with your new password.</string>
     <string name="title_password_reset_done">Password Updated</string>
+
+    <!-- Phase 9: Dashboard, Search, Categories, Favorites, Learning, Profile -->
+    <string name="nav_home">Home</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_learning">Learning</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="home_greeting_default">Welcome, Historian</string>
+    <string name="home_greeting_named">Welcome, %1$s</string>
+    <string name="home_subtitle">Discover remarkable voices across history</string>
+    <string name="hint_search">Search personalities, eras, or roles</string>
+    <string name="section_categories">Categories</string>
+    <string name="cat_all">All</string>
+    <string name="quote_of_the_day">QUOTE OF THE DAY</string>
+    <string name="featured_quote_text">\"Learning never exhausts the mind.\"</string>
+    <string name="featured_quote_author">— Leonardo da Vinci (1452 – 1519)</string>
+    <string name="section_personalities">Historical Figures</string>
+    <string name="format_results_count">%1$d found</string>
+    <string name="format_role_era">%1$s · %2$s</string>
+    <string name="cd_toggle_favorite">Toggle favorite</string>
+    <string name="msg_favorite_added">Saved %1$s to Favorites</string>
+    <string name="msg_favorite_removed">Removed %1$s from Favorites</string>
+    <string name="empty_search_title">No matching figures</string>
+    <string name="empty_search_subtitle">Try a different keyword or select another category.</string>
+
+    <string name="favorites_title">Saved Favorites</string>
+    <string name="favorites_subtitle">Historical personalities bookmarked in your archive</string>
+    <string name="empty_favorites_title">No favorites yet</string>
+    <string name="empty_favorites_subtitle">Tap the bookmark icon on any figure to save them here.</string>
+    <string name="action_browse_archive">Explore Home</string>
+
+    <string name="learning_title">Learning Journeys</string>
+    <string name="learning_subtitle">Curated short reads across timeless eras</string>
+    <string name="format_learning_progress">%1$d of %2$d completed</string>
+    <string name="action_mark_complete">Mark Complete</string>
+    <string name="action_completed">Completed</string>
+
+    <string name="profile_title">Profile</string>
+    <string name="profile_member_badge">ARCHIVE MEMBER</string>
+    <string name="stat_lessons">Completed</string>
+    <string name="profile_about_title">About persona</string>
+    <string name="profile_about_desc">An offline historical personalities archive designed with Java, XML, and Material 3.</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="dialog_sign_out_title">Sign Out</string>
+    <string name="dialog_sign_out_message">Are you sure you want to sign out of your account?</string>
+    <string name="action_cancel">Cancel</string>
 </resources>
