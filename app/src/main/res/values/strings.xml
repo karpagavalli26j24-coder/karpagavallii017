@@ -21,4 +21,16 @@
 
     <string name="msg_explore">Historical theme is active and ready.</string>
     <string name="msg_details">Uses serif headings, parchment surfaces, and antique gold accents.</string>
+
+    <!-- Splash & Welcome -->
+    <string name="splash_tagline">Chronicles &amp; Timeless Voices</string>
+    <string name="welcome_title">Welcome to persona</string>
+    <string name="welcome_subtitle">Step into curated historical eras, stories, and voices crafted for modern reading.</string>
+    <string name="welcome_feature_scroll_title">Curated Chronicles</string>
+    <string name="welcome_feature_scroll_desc">Explore structured archives designed for calm reading.</string>
+    <string name="welcome_feature_quill_title">Authentic Tone</string>
+    <string name="welcome_feature_quill_desc">Editorial serif headings paired with crisp modern text.</string>
+    <string name="welcome_feature_era_title">Across the Eras</string>
+    <string name="welcome_feature_era_desc">Organized seamlessly across timeless historical themes.</string>
+    <string name="action_get_started">Get Started</string>
 </resources>
