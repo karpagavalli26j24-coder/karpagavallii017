@@ -9,7 +9,10 @@ public class Personality {
     private final String role;
     private final String era;
     private final String category;
+    private final String birthDate;
+    private final String deathDate;
     private final String summary;
+    private final String historicalImportance;
     private final String quote;
     private final String initials;
     private final int badgeColorRes;
@@ -22,7 +25,10 @@ public class Personality {
             String role,
             String era,
             String category,
+            String birthDate,
+            String deathDate,
             String summary,
+            String historicalImportance,
             String quote,
             String initials,
             int badgeColorRes,
@@ -33,7 +39,10 @@ public class Personality {
         this.role = role;
         this.era = era;
         this.category = category;
+        this.birthDate = birthDate;
+        this.deathDate = deathDate;
         this.summary = summary;
+        this.historicalImportance = historicalImportance;
         this.quote = quote;
         this.initials = initials;
         this.badgeColorRes = badgeColorRes;
@@ -60,8 +69,20 @@ public class Personality {
         return category;
     }
 
+    public String getBirthDate() {
+        return birthDate;
+    }
+
+    public String getDeathDate() {
+        return deathDate;
+    }
+
     public String getSummary() {
         return summary;
+    }
+
+    public String getHistoricalImportance() {
+        return historicalImportance;
     }
 
     public String getQuote() {

@@ -74,10 +74,10 @@ app/src/main/
 - **6 Curated Categories (18 Figures):** **Indian Leaders**, **Freedom Fighters**, **Scientists**, **Writers**, **Social Reformers**, and **World Leaders** — synced across the **Categories** tab, **Home** filter chips, **Welcome** preview chips, and `ArchiveStore`.
 - **Sample Highlights:** A. P. J. Abdul Kalam, Chhatrapati Shivaji Maharaj, Emperor Ashoka, Mahatma Gandhi, Rani Lakshmibai, Subhas Chandra Bose, C. V. Raman, Ada Lovelace, Marie Curie, Thiruvalluvar, Rabindranath Tagore, William Shakespeare, Savitribai Phule, Dr. B. R. Ambedkar, Raja Ram Mohan Roy, Nelson Mandela, Abraham Lincoln, and Queen Elizabeth I.
 
-### Personality List & Portraits (Phase 12)
+### Personality List & Details (Phase 12 & 13)
 - **RecyclerView Cards (`item_personality.xml` / `PersonalityAdapter`):** Displays each historical personality with a rounded gold-framed **portrait illustration** (`ShapeableImageView`), serif **name**, role & era, **short description**, category chip, and favorite bookmark button.
 - **18 Offline Portrait Assets (`res/drawable-nodpi/portrait_*.png`):** Bundled locally so every personality loads instantaneously offline with zero broken URLs.
-- **Portrait Detail Dialog (`dialog_personality_detail.xml`):** Tapping any card opens an archival detail dialog featuring the enlarged portrait, name, role, era, category badge, description, and highlighted quote.
+- **Detailed Personality Profile (`PersonalityDetailActivity` / `activity_personality_detail.xml`):** Dedicated full-screen profile showing the enlarged portrait, **name**, role, category badge, **birth date** and **death date** cards, **overview**, **historical importance**, **memorable quote**, synced **Save to Favorites** toggle, and **Share Profile** action.
 
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.

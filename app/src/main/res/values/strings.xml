@@ -149,4 +149,18 @@
     <string name="dialog_sign_out_title">Sign Out</string>
     <string name="dialog_sign_out_message">Are you sure you want to sign out of your account?</string>
     <string name="action_cancel">Cancel</string>
+
+    <!-- Phase 13: Personality Details Screen -->
+    <string name="detail_screen_title">Personality Profile</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="label_birth_date">Birth Date</string>
+    <string name="label_death_date">Death Date</string>
+    <string name="section_overview">Overview</string>
+    <string name="section_historical_importance">Historical Importance</string>
+    <string name="section_quote">Memorable Quote</string>
+    <string name="action_save_favorite">Save to Favorites</string>
+    <string name="action_saved_favorite">Saved in Favorites</string>
+    <string name="action_share_profile">Share Profile</string>
+    <string name="share_chooser_title">Share personality profile</string>
+    <string name="format_share_text">%1$s (%2$s — %3$s)\n\n%4$s\n\nHistorical Importance:\n%5$s\n\n\"%6$s\"\n\n— Shared via persona</string>
 </resources>

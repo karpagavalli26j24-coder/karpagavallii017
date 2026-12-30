@@ -17,7 +17,7 @@
     <dimen name="logo_size">88dp</dimen>
     <dimen name="splash_logo_size">116dp</dimen>
     <dimen name="portrait_thumb_size">76dp</dimen>
-    <dimen name="portrait_detail_size">112dp</dimen>
+    <dimen name="portrait_detail_size">140dp</dimen>
     <dimen name="portrait_corner_radius">14dp</dimen>
     <dimen name="divider_height">14dp</dimen>
     <dimen name="button_height">52dp</dimen>

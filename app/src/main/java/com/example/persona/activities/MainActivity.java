@@ -5,10 +5,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.animation.AnimationUtils;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -114,6 +112,16 @@ public class MainActivity extends AppCompatActivity {
         refreshAllTabs();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (homeAdapter != null) {
+            refreshHomeList();
+            refreshFavoritesList();
+            refreshProfileStats();
+        }
+    }
+
     private void bindViews() {
         tabHome = findViewById(R.id.tab_home);
         tabCategories = findViewById(R.id.tab_categories);
@@ -154,7 +162,7 @@ public class MainActivity extends AppCompatActivity {
 
                     @Override
                     public void onCardClicked(Personality personality) {
-                        showPersonalityDialog(personality);
+                        openPersonalityDetails(personality);
                     }
                 };
 
@@ -360,39 +368,20 @@ public class MainActivity extends AppCompatActivity {
         tvStatLessons.setText(String.valueOf(archiveStore.getCompletedLessonIds().size()));
     }
 
-    private void showPersonalityDialog(Personality p) {
-        View dialogView = LayoutInflater.from(this)
-                .inflate(R.layout.dialog_personality_detail, null);
-
-        ImageView ivPortrait = dialogView.findViewById(R.id.iv_detail_portrait);
-        TextView tvName = dialogView.findViewById(R.id.tv_detail_name);
-        TextView tvRoleEra = dialogView.findViewById(R.id.tv_detail_role_era);
-        TextView tvCategory = dialogView.findViewById(R.id.tv_detail_category);
-        TextView tvSummary = dialogView.findViewById(R.id.tv_detail_summary);
-        TextView tvQuote = dialogView.findViewById(R.id.tv_detail_quote);
-
-        ivPortrait.setImageResource(p.getPhotoRes());
-        ivPortrait.setContentDescription(p.getName());
-        tvName.setText(p.getName());
-        tvRoleEra.setText(getString(R.string.format_role_era, p.getRole(), p.getEra()));
-        tvCategory.setText(p.getCategory().toUpperCase(Locale.US));
-        tvSummary.setText(p.getSummary());
-        tvQuote.setText(getString(R.string.format_quote, p.getQuote()));
-
-        boolean isFav = archiveStore.isFavorite(p.getId());
-        new MaterialAlertDialogBuilder(this)
-                .setView(dialogView)
-                .setPositiveButton(R.string.action_ok, null)
-                .setNeutralButton(
-                        isFav ? R.string.nav_favorites : R.string.cd_toggle_favorite,
-                        (dialog, which) -> {
-                            archiveStore.toggleFavorite(p.getId());
-                            refreshHomeList();
-                            refreshFavoritesList();
-                            refreshProfileStats();
-                        }
-                )
-                .show();
+    @SuppressWarnings("deprecation")
+    private void openPersonalityDetails(Personality personality) {
+        Intent intent = new Intent(MainActivity.this, PersonalityDetailActivity.class);
+        intent.putExtra(PersonalityDetailActivity.EXTRA_PERSONALITY_ID, personality.getId());
+        startActivity(intent);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(
+                    OVERRIDE_TRANSITION_OPEN,
+                    R.anim.fade_in,
+                    R.anim.fade_out
+            );
+        } else {
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        }
     }
 
     private void confirmLogout() {

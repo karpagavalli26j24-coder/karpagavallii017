@@ -47,6 +47,18 @@ public class ArchiveStore {
         return new ArrayList<>(personalities);
     }
 
+    public Personality findById(String id) {
+        if (id == null) {
+            return null;
+        }
+        for (Personality p : personalities) {
+            if (p.getId().equals(id)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
     public List<LearningModule> getLearningModules() {
         return new ArrayList<>(learningModules);
     }
@@ -200,7 +212,8 @@ public class ArchiveStore {
                 || p.getRole().toLowerCase(Locale.US).contains(q)
                 || p.getEra().toLowerCase(Locale.US).contains(q)
                 || p.getCategory().toLowerCase(Locale.US).contains(q)
-                || p.getSummary().toLowerCase(Locale.US).contains(q);
+                || p.getSummary().toLowerCase(Locale.US).contains(q)
+                || p.getHistoricalImportance().toLowerCase(Locale.US).contains(q);
     }
 
     private static List<Personality> buildPersonalities() {
@@ -213,7 +226,10 @@ public class ArchiveStore {
                 "Aerospace Scientist & President",
                 "1931 – 2015",
                 CATEGORY_INDIAN_LEADERS,
+                "15 October 1931",
+                "27 July 2015",
                 "Known as the People's President, inspiring millions through science, humility, and education.",
+                "Played a pivotal role in India's civilian space program and missile development as the 'Missile Man of India,' and later used the presidency to inspire youth toward scientific innovation and national vision.",
                 "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
                 "AK",
                 R.color.persona_primary,
@@ -225,7 +241,10 @@ public class ArchiveStore {
                 "Founder of the Maratha Empire",
                 "1630 – 1680",
                 CATEGORY_INDIAN_LEADERS,
+                "19 February 1630",
+                "3 April 1680",
                 "Pioneered naval strategy, administrative reforms, and resilient statecraft in 17th-century India.",
+                "Established an efficient, inclusive civil administration and fortified naval defense along the western coast, laying the foundations of the Maratha Empire and inspiring generations with disciplined leadership.",
                 "Never bend your head; always hold it high.",
                 "SM",
                 R.color.persona_primary,
@@ -237,7 +256,10 @@ public class ArchiveStore {
                 "Mauryan Emperor",
                 "c. 304 – 232 BCE",
                 CATEGORY_INDIAN_LEADERS,
+                "c. 304 BCE",
+                "c. 232 BCE",
                 "Embraced compassion, public welfare, and ethical governance inscribed across stone edicts.",
+                "Transformed imperial governance after the Kalinga War by promoting Dhamma, nonviolence, religious tolerance, hospitals, and public highways documented across India's oldest deciphered stone inscriptions.",
                 "Peace and kindness endure far longer than conquest.",
                 "EA",
                 R.color.persona_primary,
@@ -251,7 +273,10 @@ public class ArchiveStore {
                 "Leader of Nonviolent Resistance",
                 "1869 – 1948",
                 CATEGORY_FREEDOM_FIGHTERS,
+                "2 October 1869",
+                "30 January 1948",
                 "Guided India's independence movement through Satyagraha, truth, and peaceful civil resistance.",
+                "Shaped modern global activism by demonstrating how organized nonviolent protest could challenge colonial rule, inspiring civil rights movements led by figures such as Martin Luther King Jr. and Nelson Mandela.",
                 "Be the change that you wish to see in the world.",
                 "MG",
                 R.color.persona_secondary,
@@ -263,7 +288,10 @@ public class ArchiveStore {
                 "Queen of Jhansi",
                 "1828 – 1858",
                 CATEGORY_FREEDOM_FIGHTERS,
+                "19 November 1828",
+                "18 June 1858",
                 "Led Jhansi with fearless courage and became an enduring symbol of resistance and liberty.",
+                "Emerges as one of the defining figures of the 1857 uprising, shattering gender expectations on the battlefield and inspiring Indian patriotism, literature, and women's leadership for generations.",
                 "We fight for independence, with honor guiding every step.",
                 "RL",
                 R.color.persona_secondary,
@@ -275,7 +303,10 @@ public class ArchiveStore {
                 "Revolutionary & INA Leader",
                 "1897 – 1945",
                 CATEGORY_FREEDOM_FIGHTERS,
+                "23 January 1897",
+                "18 August 1945",
                 "Mobilized the Indian National Army and stirred generations with calls for complete independence.",
+                "Energized the push for Purna Swaraj (complete independence) through bold international diplomacy and the formation of the Azad Hind Fauj, leaving a lasting mark on India's national consciousness.",
                 "Freedom is not given, it is taken.",
                 "SB",
                 R.color.persona_secondary,
@@ -289,7 +320,10 @@ public class ArchiveStore {
                 "Nobel Laureate Physicist",
                 "1888 – 1970",
                 CATEGORY_SCIENTISTS,
+                "7 November 1888",
+                "21 November 1970",
                 "Discovered the Raman Effect on light scattering, earning Asia's first Nobel Prize in Science.",
+                "His discovery revolutionized molecular spectroscopy across chemistry, medicine, and materials science. India celebrates National Science Day each year on February 28 to honor the Raman Effect.",
                 "Ask the right questions, and nature will open the doors to her secrets.",
                 "CR",
                 R.color.persona_tertiary,
@@ -301,7 +335,10 @@ public class ArchiveStore {
                 "Mathematician & Pioneer",
                 "1815 – 1852",
                 CATEGORY_SCIENTISTS,
+                "10 December 1815",
+                "27 November 1852",
                 "Wrote the first published algorithm intended for Charles Babbage's Analytical Engine.",
+                "Recognized as the world's first computer programmer, she foresaw that computing machines could manipulate symbols, music, and logic—far beyond mere arithmetic calculation.",
                 "That brain of mine is something more than merely mortal; as time will show.",
                 "AL",
                 R.color.persona_tertiary,
@@ -313,7 +350,10 @@ public class ArchiveStore {
                 "Physicist & Chemist",
                 "1867 – 1934",
                 CATEGORY_SCIENTISTS,
+                "7 November 1867",
+                "4 July 1934",
                 "First person to win two Nobel Prizes across distinct scientific disciplines.",
+                "Pioneered radioactivity research, discovered polonium and radium, and brought mobile X-ray units to wartime field hospitals—transforming modern nuclear physics and cancer therapy.",
                 "Nothing in life is to be feared, it is only to be understood.",
                 "MC",
                 R.color.persona_tertiary,
@@ -327,7 +367,10 @@ public class ArchiveStore {
                 "Classical Tamil Poet",
                 "c. 1st–5th Century CE",
                 CATEGORY_WRITERS,
+                "c. 1st Century BCE",
+                "Date unknown",
                 "Author of the Thirukkural, a timeless treatise on virtue, governance, and human love.",
+                "Composed 1,330 concise couplets offering universal guidance on ethics, leadership, friendship, and justice. Translated into dozens of languages, the Thirukkural remains a cornerstone of Tamil and world literature.",
                 "Wealth of knowledge is the greatest wealth; all else fades away.",
                 "TV",
                 R.color.persona_secondary,
@@ -339,7 +382,10 @@ public class ArchiveStore {
                 "Poet, Novelist & Polymath",
                 "1861 – 1941",
                 CATEGORY_WRITERS,
+                "7 May 1861",
+                "7 August 1941",
                 "First non-European Nobel laureate in Literature, author of Gitanjali and celebrated educator.",
+                "Modernized Bengali literature, composed the national anthems of both India and Bangladesh, and founded Visva-Bharati University to champion creative, nature-centered learning.",
                 "You can't cross the sea merely by standing and staring at the water.",
                 "RT",
                 R.color.persona_secondary,
@@ -351,7 +397,10 @@ public class ArchiveStore {
                 "Playwright & Poet",
                 "1564 – 1616",
                 CATEGORY_WRITERS,
+                "26 April 1564 (baptized)",
+                "23 April 1616",
                 "Renowned dramatist whose plays and sonnets profoundly shaped world literature and language.",
+                "Introduced over a thousand enduring words and idioms to English while crafting tragedies, comedies, and histories that continue to be performed and studied worldwide four centuries later.",
                 "We know what we are, but know not what we may be.",
                 "WS",
                 R.color.persona_secondary,
@@ -365,7 +414,10 @@ public class ArchiveStore {
                 "Educator & Reformer",
                 "1831 – 1897",
                 CATEGORY_SOCIAL_REFORMERS,
+                "3 January 1831",
+                "10 March 1897",
                 "Founded India's first girls' school in Pune and championed women's education and dignity.",
+                "Regarded as the pioneer of modern Indian feminism and girls' education, she defied intense social opposition to open schools for girls and marginalized communities and fought caste and gender discrimination.",
                 "Go, get education; be self-reliant and work.",
                 "SP",
                 R.color.persona_primary,
@@ -377,7 +429,10 @@ public class ArchiveStore {
                 "Jurist & Constitutional Architect",
                 "1891 – 1956",
                 CATEGORY_SOCIAL_REFORMERS,
+                "14 April 1891",
+                "6 December 1956",
                 "Principal architect of the Indian Constitution who fought tirelessly for justice and equality.",
+                "Chaired the Drafting Committee of India's Constitution, embedding fundamental rights, equality before the law, and social protections that continue to anchor the world's largest democracy.",
                 "Cultivation of mind should be the ultimate aim of human existence.",
                 "BA",
                 R.color.persona_primary,
@@ -389,7 +444,10 @@ public class ArchiveStore {
                 "Reformist & Scholar",
                 "1772 – 1833",
                 CATEGORY_SOCIAL_REFORMERS,
+                "22 May 1772",
+                "27 September 1833",
                 "Pioneered modern education, press freedom, and vital social reforms in 19th-century Bengal.",
+                "Often called the 'Father of the Indian Renaissance,' he successfully campaigned for the abolition of Sati, supported women's property rights, and helped usher in scientific and rational education.",
                 "Truth and reason illuminate the path toward a just society.",
                 "RR",
                 R.color.persona_primary,
@@ -403,7 +461,10 @@ public class ArchiveStore {
                 "Anti-Apartheid Leader & President",
                 "1918 – 2013",
                 CATEGORY_WORLD_LEADERS,
+                "18 July 1918",
+                "5 December 2013",
                 "Champion of reconciliation and democracy who became South Africa's first Black president.",
+                "After 27 years of imprisonment, he guided South Africa's peaceful transition away from apartheid through truth, forgiveness, and inclusive democratic leadership, earning the 1993 Nobel Peace Prize.",
                 "It always seems impossible until it's done.",
                 "NM",
                 R.color.persona_tertiary,
@@ -415,7 +476,10 @@ public class ArchiveStore {
                 "16th U.S. President",
                 "1809 – 1865",
                 CATEGORY_WORLD_LEADERS,
+                "12 February 1809",
+                "15 April 1865",
                 "Preserved unity and helped end slavery through steady resolve and principled leadership.",
+                "Led the United States through the Civil War, issued the Emancipation Proclamation, and championed the 13th Amendment abolishing slavery—forever reshaping modern democratic ideals.",
                 "In the end, it's not the years in your life that count. It's the life in your years.",
                 "AL",
                 R.color.persona_tertiary,
@@ -427,7 +491,10 @@ public class ArchiveStore {
                 "Monarch of England",
                 "1533 – 1603",
                 CATEGORY_WORLD_LEADERS,
+                "7 September 1533",
+                "24 March 1603",
                 "Guided the Elizabethan era, fostering cultural flourishing, literature, and maritime exploration.",
+                "Her 44-year reign brought relative political stability, witnessed the golden age of English drama led by Shakespeare, and transformed England into a major maritime and cultural power.",
                 "I have already joined myself in marriage to a husband, namely the kingdom of England.",
                 "QE",
                 R.color.persona_tertiary,
