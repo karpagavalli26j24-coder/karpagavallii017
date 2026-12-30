@@ -98,9 +98,13 @@
 
     <!-- Phase 9: Dashboard, Search, Categories, Favorites, Learning, Profile -->
     <string name="nav_home">Home</string>
+    <string name="nav_categories">Categories</string>
     <string name="nav_favorites">Favorites</string>
     <string name="nav_learning">Learning</string>
     <string name="nav_profile">Profile</string>
+
+    <string name="categories_title">Categories</string>
+    <string name="categories_subtitle">Browse historical personalities by discipline and era</string>
 
     <string name="home_greeting_default">Welcome, Historian</string>
     <string name="home_greeting_named">Welcome, %1$s</string>

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.example.persona.R;
+import com.example.persona.models.CategoryItem;
 import com.example.persona.models.LearningModule;
 import com.example.persona.models.Personality;
 
@@ -46,6 +47,59 @@ public class ArchiveStore {
 
     public List<LearningModule> getLearningModules() {
         return new ArrayList<>(learningModules);
+    }
+
+    public List<CategoryItem> getCategories() {
+        List<CategoryItem> list = new ArrayList<>();
+        list.add(new CategoryItem(
+                CATEGORY_ALL,
+                "All Figures",
+                "Browse the complete historical personalities archive.",
+                R.drawable.ic_compass,
+                countByCategory(personalities, CATEGORY_ALL)
+        ));
+        list.add(new CategoryItem(
+                CATEGORY_LEADERS,
+                CATEGORY_LEADERS,
+                "Rulers, visionaries, and changemakers across nations.",
+                R.drawable.ic_hourglass,
+                countByCategory(personalities, CATEGORY_LEADERS)
+        ));
+        list.add(new CategoryItem(
+                CATEGORY_SCHOLARS,
+                CATEGORY_SCHOLARS,
+                "Philosophers, poets, and teachers of timeless wisdom.",
+                R.drawable.ic_scroll,
+                countByCategory(personalities, CATEGORY_SCHOLARS)
+        ));
+        list.add(new CategoryItem(
+                CATEGORY_SCIENTISTS,
+                CATEGORY_SCIENTISTS,
+                "Pioneers of discovery, astronomy, and mathematics.",
+                R.drawable.ic_compass,
+                countByCategory(personalities, CATEGORY_SCIENTISTS)
+        ));
+        list.add(new CategoryItem(
+                CATEGORY_ARTISTS,
+                CATEGORY_ARTISTS,
+                "Master painters, polymaths, and cultural icons.",
+                R.drawable.ic_quill,
+                countByCategory(personalities, CATEGORY_ARTISTS)
+        ));
+        return list;
+    }
+
+    public static int countByCategory(List<Personality> source, String category) {
+        if (category == null || CATEGORY_ALL.equalsIgnoreCase(category.trim())) {
+            return source.size();
+        }
+        int count = 0;
+        for (Personality p : source) {
+            if (p.getCategory().equalsIgnoreCase(category.trim())) {
+                count++;
+            }
+        }
+        return count;
     }
 
     public Set<String> getFavoriteIds() {

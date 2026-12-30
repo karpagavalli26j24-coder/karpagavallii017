@@ -24,6 +24,13 @@
             android:layout_height="match_parent" />
 
         <include
+            android:id="@+id/tab_categories"
+            layout="@layout/layout_tab_categories"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <include
             android:id="@+id/tab_favorites"
             layout="@layout/layout_tab_favorites"
             android:layout_width="match_parent"

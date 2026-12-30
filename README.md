@@ -60,13 +60,15 @@ app/src/main/
 - **Account Recovery (`ForgotPasswordActivity` / `activity_forgot_password.xml`):** Two-step offline recovery flow — (1) validates the email format and checks account existence, then generates a 6-digit recovery code (displayed for offline testing); (2) verifies the code, validates the new password and confirmation, and updates the salted SHA-256 hash via `AuthManager.resetPassword()`.
 - **Polish:** Prefills any email entered on `LoginActivity`, supports **Resend Code**, and returns cleanly to sign in after reset.
 
-### Home Dashboards (Phase 9)
-- **Bottom Navigation (`MainActivity` / `activity_main.xml` / `bottom_nav_menu.xml`):** Smooth 4-tab dashboard hosting **Home**, **Favorites**, **Learning**, and **Profile** screens (`layout_tab_*.xml`).
+### Home Dashboards & Navigation (Phase 9 & 10)
+- **5-Tab Bottom Navigation (`MainActivity` / `activity_main.xml` / `bottom_nav_menu.xml`):** Smooth cross-fade navigation between **Home**, **Categories**, **Favorites**, **Learning**, and **Profile** screens (`layout_tab_*.xml`) with `OnBackPressedCallback` returning to Home before exiting.
+- **Categories (`layout_tab_categories.xml` / `CategoryAdapter`):** Dedicated category directory displaying live figure counts (`All Figures`, `Leaders`, `Scholars`, `Scientists`, `Artists`). Selecting any category switches to Home with that filter applied automatically.
+- **Cross-Screen Shortcuts:** Profile **Favorites** and **Completed** stat cards jump directly to their tabs; Favorites empty state navigates back to Home; **Sign Out** returns cleanly to `LoginActivity`.
 - **Home (`layout_tab_home.xml`):** Personalized welcome greeting, live **Search Bar**, interactive **Category** filter chips (`All`, `Leaders`, `Scholars`, `Scientists`, `Artists`), featured **Quote of the Day**, and historical personalities RecyclerView (`PersonalityAdapter`) with detail quote dialog and bookmark toggle.
 - **Favorites (`layout_tab_favorites.xml`):** Persisted bookmarked personalities with empty state and quick action back to Home.
 - **Learning (`layout_tab_learning.xml`):** Curated historical reading journeys (`LearningAdapter`) with animated progress indicator and persistent completion state.
 - **Profile (`layout_tab_profile.xml`):** User monogram avatar, name, email, live Favorites/Completed stats, app summary, and **Sign Out** confirmation returning to `LoginActivity`.
-- **Models & Data (`models/`, `database/ArchiveStore.java`):** `Personality` and `LearningModule` models with search/category filtering unit-tested by `ArchiveFilterTest`.
+- **Models & Data (`models/`, `database/ArchiveStore.java`):** `Personality`, `CategoryItem`, and `LearningModule` models with search/category filtering and counting unit-tested by `ArchiveFilterTest`.
 
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.

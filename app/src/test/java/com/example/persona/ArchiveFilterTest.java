@@ -75,4 +75,11 @@ public class ArchiveFilterTest {
         );
         assertEquals(0, result.size());
     }
+
+    @Test
+    public void countByCategory_returnsAccurateCounts() {
+        assertEquals(3, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_ALL));
+        assertEquals(1, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_LEADERS));
+        assertEquals(0, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_SCHOLARS));
+    }
 }

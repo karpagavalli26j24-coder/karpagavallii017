@@ -6,9 +6,11 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.animation.AnimationUtils;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -17,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.persona.R;
+import com.example.persona.adapter.CategoryAdapter;
 import com.example.persona.adapter.LearningAdapter;
 import com.example.persona.adapter.PersonalityAdapter;
 import com.example.persona.database.ArchiveStore;
@@ -41,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
 
     private View rootView;
     private View tabHome;
+    private View tabCategories;
     private View tabFavorites;
     private View tabLearning;
     private View tabProfile;
@@ -53,6 +57,9 @@ public class MainActivity extends AppCompatActivity {
     private TextInputEditText etSearch;
     private ChipGroup chipGroupCategories;
     private PersonalityAdapter homeAdapter;
+
+    // Categories adapter
+    private CategoryAdapter categoryAdapter;
 
     // Favorites views
     private View cardFavoritesEmpty;
@@ -74,6 +81,7 @@ public class MainActivity extends AppCompatActivity {
     private List<LearningModule> allLearningModules;
     private String selectedCategory = ArchiveStore.CATEGORY_ALL;
     private String currentQuery = "";
+    private boolean updatingChipsFromNav = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,12 +107,14 @@ public class MainActivity extends AppCompatActivity {
         bindViews();
         setupRecyclerViews();
         setupListeners();
+        setupBackNavigation();
         populateUserHeader();
         refreshAllTabs();
     }
 
     private void bindViews() {
         tabHome = findViewById(R.id.tab_home);
+        tabCategories = findViewById(R.id.tab_categories);
         tabFavorites = findViewById(R.id.tab_favorites);
         tabLearning = findViewById(R.id.tab_learning);
         tabProfile = findViewById(R.id.tab_profile);
@@ -151,6 +161,18 @@ public class MainActivity extends AppCompatActivity {
         rvHome.setLayoutManager(new LinearLayoutManager(this));
         rvHome.setAdapter(homeAdapter);
 
+        categoryAdapter = new CategoryAdapter(category -> {
+            selectedCategory = category.getKey();
+            currentQuery = "";
+            etSearch.setText("");
+            syncCategoryChip(selectedCategory);
+            refreshHomeList();
+            bottomNav.setSelectedItemId(R.id.nav_home);
+        });
+        RecyclerView rvCategories = findViewById(R.id.rv_categories);
+        rvCategories.setLayoutManager(new LinearLayoutManager(this));
+        rvCategories.setAdapter(categoryAdapter);
+
         favoritesAdapter = new PersonalityAdapter(personalityListener);
         RecyclerView rvFavorites = findViewById(R.id.rv_favorites);
         rvFavorites.setLayoutManager(new LinearLayoutManager(this));
@@ -168,11 +190,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupListeners() {
         bottomNav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            tabHome.setVisibility(id == R.id.nav_home ? View.VISIBLE : View.GONE);
-            tabFavorites.setVisibility(id == R.id.nav_favorites ? View.VISIBLE : View.GONE);
-            tabLearning.setVisibility(id == R.id.nav_learning ? View.VISIBLE : View.GONE);
-            tabProfile.setVisibility(id == R.id.nav_profile ? View.VISIBLE : View.GONE);
+            showTab(item.getItemId());
             return true;
         });
 
@@ -193,6 +211,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
         chipGroupCategories.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (updatingChipsFromNav) {
+                return;
+            }
             if (checkedIds.isEmpty()) {
                 selectedCategory = ArchiveStore.CATEGORY_ALL;
             } else {
@@ -204,7 +225,67 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btn_browse_home).setOnClickListener(
                 v -> bottomNav.setSelectedItemId(R.id.nav_home)
         );
+        findViewById(R.id.card_stat_favorites).setOnClickListener(
+                v -> bottomNav.setSelectedItemId(R.id.nav_favorites)
+        );
+        findViewById(R.id.card_stat_lessons).setOnClickListener(
+                v -> bottomNav.setSelectedItemId(R.id.nav_learning)
+        );
         findViewById(R.id.btn_logout).setOnClickListener(v -> confirmLogout());
+    }
+
+    private void setupBackNavigation() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (bottomNav.getSelectedItemId() != R.id.nav_home) {
+                    bottomNav.setSelectedItemId(R.id.nav_home);
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
+    }
+
+    private void showTab(int itemId) {
+        tabHome.setVisibility(View.GONE);
+        tabCategories.setVisibility(View.GONE);
+        tabFavorites.setVisibility(View.GONE);
+        tabLearning.setVisibility(View.GONE);
+        tabProfile.setVisibility(View.GONE);
+
+        View target;
+        if (itemId == R.id.nav_categories) {
+            target = tabCategories;
+        } else if (itemId == R.id.nav_favorites) {
+            target = tabFavorites;
+        } else if (itemId == R.id.nav_learning) {
+            target = tabLearning;
+        } else if (itemId == R.id.nav_profile) {
+            target = tabProfile;
+        } else {
+            target = tabHome;
+        }
+
+        target.setVisibility(View.VISIBLE);
+        target.startAnimation(AnimationUtils.loadAnimation(this, R.anim.fade_in));
+    }
+
+    private void syncCategoryChip(String category) {
+        updatingChipsFromNav = true;
+        int chipId = R.id.chip_all;
+        if (ArchiveStore.CATEGORY_LEADERS.equalsIgnoreCase(category)) {
+            chipId = R.id.chip_leaders;
+        } else if (ArchiveStore.CATEGORY_SCHOLARS.equalsIgnoreCase(category)) {
+            chipId = R.id.chip_scholars;
+        } else if (ArchiveStore.CATEGORY_SCIENTISTS.equalsIgnoreCase(category)) {
+            chipId = R.id.chip_scientists;
+        } else if (ArchiveStore.CATEGORY_ARTISTS.equalsIgnoreCase(category)) {
+            chipId = R.id.chip_artists;
+        }
+        chipGroupCategories.check(chipId);
+        updatingChipsFromNav = false;
     }
 
     private void populateUserHeader() {
@@ -233,6 +314,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void refreshAllTabs() {
         refreshHomeList();
+        refreshCategoriesList();
         refreshFavoritesList();
         refreshLearningList();
         refreshProfileStats();
@@ -245,6 +327,10 @@ public class MainActivity extends AppCompatActivity {
         homeAdapter.submitData(filtered, archiveStore.getFavoriteIds());
         tvResultsCount.setText(getString(R.string.format_results_count, filtered.size()));
         cardHomeEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    private void refreshCategoriesList() {
+        categoryAdapter.submitData(archiveStore.getCategories());
     }
 
     private void refreshFavoritesList() {
