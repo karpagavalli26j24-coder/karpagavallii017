@@ -108,22 +108,22 @@
                     app:chipStrokeColor="?attr/colorOutlineVariant" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_leaders"
+                    android:id="@+id/chip_indian_leaders"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/chip_leaders"
+                    android:text="@string/chip_indian_leaders"
                     android:textColor="@color/category_chip_text"
                     app:checkedIconVisible="false"
                     app:chipBackgroundColor="@color/category_chip_bg"
                     app:chipStrokeColor="?attr/colorOutlineVariant" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_scholars"
+                    android:id="@+id/chip_freedom_fighters"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/chip_scholars"
+                    android:text="@string/chip_freedom_fighters"
                     android:textColor="@color/category_chip_text"
                     app:checkedIconVisible="false"
                     app:chipBackgroundColor="@color/category_chip_bg"
@@ -141,11 +141,33 @@
                     app:chipStrokeColor="?attr/colorOutlineVariant" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_artists"
+                    android:id="@+id/chip_writers"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/chip_artists"
+                    android:text="@string/chip_writers"
+                    android:textColor="@color/category_chip_text"
+                    app:checkedIconVisible="false"
+                    app:chipBackgroundColor="@color/category_chip_bg"
+                    app:chipStrokeColor="?attr/colorOutlineVariant" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_social_reformers"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chip_social_reformers"
+                    android:textColor="@color/category_chip_text"
+                    app:checkedIconVisible="false"
+                    app:chipBackgroundColor="@color/category_chip_bg"
+                    app:chipStrokeColor="?attr/colorOutlineVariant" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_world_leaders"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chip_world_leaders"
                     android:textColor="@color/category_chip_text"
                     app:checkedIconVisible="false"
                     app:chipBackgroundColor="@color/category_chip_bg"

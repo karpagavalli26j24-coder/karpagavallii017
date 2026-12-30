@@ -70,6 +70,10 @@ app/src/main/
 - **Profile (`layout_tab_profile.xml`):** User monogram avatar, name, email, live Favorites/Completed stats, app summary, and **Sign Out** confirmation returning to `LoginActivity`.
 - **Models & Data (`models/`, `database/ArchiveStore.java`):** `Personality`, `CategoryItem`, and `LearningModule` models with search/category filtering and counting unit-tested by `ArchiveFilterTest`.
 
+### Historical Categories (Phase 11)
+- **6 Curated Categories (18 Figures):** **Indian Leaders**, **Freedom Fighters**, **Scientists**, **Writers**, **Social Reformers**, and **World Leaders** — synced across the **Categories** tab, **Home** filter chips, **Welcome** preview chips, and `ArchiveStore`.
+- **Sample Highlights:** A. P. J. Abdul Kalam, Chhatrapati Shivaji Maharaj, Emperor Ashoka, Mahatma Gandhi, Rani Lakshmibai, Subhas Chandra Bose, C. V. Raman, Ada Lovelace, Marie Curie, Thiruvalluvar, Rabindranath Tagore, William Shakespeare, Savitribai Phule, Dr. B. R. Ambedkar, Raja Ram Mohan Roy, Nelson Mandela, Abraham Lincoln, and Queen Elizabeth I.
+
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.
 2. Choose this repository folder containing `settings.gradle.kts`.

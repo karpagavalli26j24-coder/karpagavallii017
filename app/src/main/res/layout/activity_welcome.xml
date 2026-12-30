@@ -93,14 +93,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/spacing_xs"
-                    android:text="@string/chip_leaders" />
+                    android:text="@string/chip_indian_leaders" />
 
                 <TextView
                     style="@style/Widget.Persona.EraChip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/spacing_xs"
-                    android:text="@string/chip_scholars" />
+                    android:text="@string/chip_freedom_fighters" />
 
                 <TextView
                     style="@style/Widget.Persona.EraChip"
@@ -113,8 +113,22 @@
                     style="@style/Widget.Persona.EraChip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/spacing_xs"
+                    android:text="@string/chip_writers" />
+
+                <TextView
+                    style="@style/Widget.Persona.EraChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/spacing_xs"
+                    android:text="@string/chip_social_reformers" />
+
+                <TextView
+                    style="@style/Widget.Persona.EraChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_xs"
-                    android:text="@string/chip_artists" />
+                    android:text="@string/chip_world_leaders" />
 
             </LinearLayout>
 

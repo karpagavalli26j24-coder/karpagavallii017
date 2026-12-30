@@ -15,16 +15,18 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Local store providing historical personalities, learning journeys,
+ * Local store providing historical personalities, categories, learning journeys,
  * favorites persistence, and search/category filtering.
  */
 public class ArchiveStore {
 
     public static final String CATEGORY_ALL = "All";
-    public static final String CATEGORY_LEADERS = "Leaders";
-    public static final String CATEGORY_SCHOLARS = "Scholars";
+    public static final String CATEGORY_INDIAN_LEADERS = "Indian Leaders";
+    public static final String CATEGORY_FREEDOM_FIGHTERS = "Freedom Fighters";
     public static final String CATEGORY_SCIENTISTS = "Scientists";
-    public static final String CATEGORY_ARTISTS = "Artists";
+    public static final String CATEGORY_WRITERS = "Writers";
+    public static final String CATEGORY_SOCIAL_REFORMERS = "Social Reformers";
+    public static final String CATEGORY_WORLD_LEADERS = "World Leaders";
 
     private static final String PREFS_NAME = "persona_archive_prefs";
     private static final String KEY_FAVORITES = "favorite_ids";
@@ -59,32 +61,46 @@ public class ArchiveStore {
                 countByCategory(personalities, CATEGORY_ALL)
         ));
         list.add(new CategoryItem(
-                CATEGORY_LEADERS,
-                CATEGORY_LEADERS,
-                "Rulers, visionaries, and changemakers across nations.",
+                CATEGORY_INDIAN_LEADERS,
+                CATEGORY_INDIAN_LEADERS,
+                "Statesmen, rulers, and visionary leaders of India.",
                 R.drawable.ic_hourglass,
-                countByCategory(personalities, CATEGORY_LEADERS)
+                countByCategory(personalities, CATEGORY_INDIAN_LEADERS)
         ));
         list.add(new CategoryItem(
-                CATEGORY_SCHOLARS,
-                CATEGORY_SCHOLARS,
-                "Philosophers, poets, and teachers of timeless wisdom.",
-                R.drawable.ic_scroll,
-                countByCategory(personalities, CATEGORY_SCHOLARS)
+                CATEGORY_FREEDOM_FIGHTERS,
+                CATEGORY_FREEDOM_FIGHTERS,
+                "Courageous voices who stood for independence and liberty.",
+                R.drawable.ic_bookmark,
+                countByCategory(personalities, CATEGORY_FREEDOM_FIGHTERS)
         ));
         list.add(new CategoryItem(
                 CATEGORY_SCIENTISTS,
                 CATEGORY_SCIENTISTS,
-                "Pioneers of discovery, astronomy, and mathematics.",
+                "Pioneers of physics, mathematics, and discovery.",
                 R.drawable.ic_compass,
                 countByCategory(personalities, CATEGORY_SCIENTISTS)
         ));
         list.add(new CategoryItem(
-                CATEGORY_ARTISTS,
-                CATEGORY_ARTISTS,
-                "Master painters, polymaths, and cultural icons.",
+                CATEGORY_WRITERS,
+                CATEGORY_WRITERS,
+                "Poets, playwrights, and authors of timeless literature.",
                 R.drawable.ic_quill,
-                countByCategory(personalities, CATEGORY_ARTISTS)
+                countByCategory(personalities, CATEGORY_WRITERS)
+        ));
+        list.add(new CategoryItem(
+                CATEGORY_SOCIAL_REFORMERS,
+                CATEGORY_SOCIAL_REFORMERS,
+                "Champions of equality, education, and human dignity.",
+                R.drawable.ic_scroll,
+                countByCategory(personalities, CATEGORY_SOCIAL_REFORMERS)
+        ));
+        list.add(new CategoryItem(
+                CATEGORY_WORLD_LEADERS,
+                CATEGORY_WORLD_LEADERS,
+                "Influential figures who shaped global history.",
+                R.drawable.ic_hourglass,
+                countByCategory(personalities, CATEGORY_WORLD_LEADERS)
         ));
         return list;
     }
@@ -189,6 +205,89 @@ public class ArchiveStore {
 
     private static List<Personality> buildPersonalities() {
         List<Personality> list = new ArrayList<>();
+
+        // Indian Leaders
+        list.add(new Personality(
+                "apj_kalam",
+                "A. P. J. Abdul Kalam",
+                "Aerospace Scientist & President",
+                "1931 – 2015",
+                CATEGORY_INDIAN_LEADERS,
+                "Known as the People's President, inspiring millions through science, humility, and education.",
+                "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
+                "AK",
+                R.color.persona_primary
+        ));
+        list.add(new Personality(
+                "shivaji_maharaj",
+                "Chhatrapati Shivaji Maharaj",
+                "Founder of the Maratha Empire",
+                "1630 – 1680",
+                CATEGORY_INDIAN_LEADERS,
+                "Pioneered naval strategy, administrative reforms, and resilient statecraft in 17th-century India.",
+                "Never bend your head; always hold it high.",
+                "SM",
+                R.color.persona_primary
+        ));
+        list.add(new Personality(
+                "ashoka",
+                "Emperor Ashoka",
+                "Mauryan Emperor",
+                "c. 304 – 232 BCE",
+                CATEGORY_INDIAN_LEADERS,
+                "Embraced compassion, public welfare, and ethical governance inscribed across stone edicts.",
+                "Peace and kindness endure far longer than conquest.",
+                "EA",
+                R.color.persona_primary
+        ));
+
+        // Freedom Fighters
+        list.add(new Personality(
+                "mahatma_gandhi",
+                "Mahatma Gandhi",
+                "Leader of Nonviolent Resistance",
+                "1869 – 1948",
+                CATEGORY_FREEDOM_FIGHTERS,
+                "Guided India's independence movement through Satyagraha, truth, and peaceful civil resistance.",
+                "Be the change that you wish to see in the world.",
+                "MG",
+                R.color.persona_secondary
+        ));
+        list.add(new Personality(
+                "rani_lakshmibai",
+                "Rani Lakshmibai",
+                "Queen of Jhansi",
+                "1828 – 1858",
+                CATEGORY_FREEDOM_FIGHTERS,
+                "Led Jhansi with fearless courage and became an enduring symbol of resistance and liberty.",
+                "We fight for independence, with honor guiding every step.",
+                "RL",
+                R.color.persona_secondary
+        ));
+        list.add(new Personality(
+                "subhas_bose",
+                "Subhas Chandra Bose",
+                "Revolutionary & INA Leader",
+                "1897 – 1945",
+                CATEGORY_FREEDOM_FIGHTERS,
+                "Mobilized the Indian National Army and stirred generations with calls for complete independence.",
+                "Freedom is not given, it is taken.",
+                "SB",
+                R.color.persona_secondary
+        ));
+
+        // Scientists
+        list.add(new Personality(
+                "cv_raman",
+                "C. V. Raman",
+                "Nobel Laureate Physicist",
+                "1888 – 1970",
+                CATEGORY_SCIENTISTS,
+                "Discovered the Raman Effect on light scattering, earning Asia's first Nobel Prize in Science.",
+                "Ask the right questions, and nature will open the doors to her secrets.",
+                "CR",
+                R.color.persona_tertiary
+        ));
         list.add(new Personality(
                 "ada_lovelace",
                 "Ada Lovelace",
@@ -201,39 +300,6 @@ public class ArchiveStore {
                 R.color.persona_tertiary
         ));
         list.add(new Personality(
-                "thiruvalluvar",
-                "Thiruvalluvar",
-                "Poet & Philosopher",
-                "c. 1st–5th Century CE",
-                CATEGORY_SCHOLARS,
-                "Author of the Thirukkural, a timeless Tamil treatise on virtue, wealth, and love.",
-                "Wealth of knowledge is the greatest wealth; all else fades away.",
-                "TV",
-                R.color.persona_secondary
-        ));
-        list.add(new Personality(
-                "leonardo_da_vinci",
-                "Leonardo da Vinci",
-                "Renaissance Polymath",
-                "1452 – 1519",
-                CATEGORY_ARTISTS,
-                "Mastered painting, anatomy, engineering, and flight studies in Renaissance Italy.",
-                "Learning never exhausts the mind.",
-                "LD",
-                R.color.persona_primary
-        ));
-        list.add(new Personality(
-                "rani_lakshmibai",
-                "Rani Lakshmibai",
-                "Queen & Freedom Fighter",
-                "1828 – 1858",
-                CATEGORY_LEADERS,
-                "Led Jhansi with courage and became an enduring symbol of resistance and leadership.",
-                "We fight for independence, with honor guiding every step.",
-                "RL",
-                R.color.persona_primary
-        ));
-        list.add(new Personality(
                 "marie_curie",
                 "Marie Curie",
                 "Physicist & Chemist",
@@ -244,86 +310,148 @@ public class ArchiveStore {
                 "MC",
                 R.color.persona_tertiary
         ));
+
+        // Writers
         list.add(new Personality(
-                "hypatia",
-                "Hypatia of Alexandria",
-                "Astronomer & Philosopher",
-                "c. 355 – 415 CE",
-                CATEGORY_SCHOLARS,
-                "Celebrated teacher of mathematics and astronomy in late antique Alexandria.",
-                "Reserve your right to think, for even to think wrongly is better than not to think at all.",
-                "HA",
+                "thiruvalluvar",
+                "Thiruvalluvar",
+                "Classical Tamil Poet",
+                "c. 1st–5th Century CE",
+                CATEGORY_WRITERS,
+                "Author of the Thirukkural, a timeless treatise on virtue, governance, and human love.",
+                "Wealth of knowledge is the greatest wealth; all else fades away.",
+                "TV",
                 R.color.persona_secondary
         ));
         list.add(new Personality(
-                "apj_kalam",
-                "A. P. J. Abdul Kalam",
-                "Aerospace Scientist & President",
-                "1931 – 2015",
-                CATEGORY_LEADERS,
-                "Known as the People's President, inspiring millions through science and education.",
-                "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
-                "AK",
+                "rabindranath_tagore",
+                "Rabindranath Tagore",
+                "Poet, Novelist & Polymath",
+                "1861 – 1941",
+                CATEGORY_WRITERS,
+                "First non-European Nobel laureate in Literature, author of Gitanjali and celebrated educator.",
+                "You can't cross the sea merely by standing and staring at the water.",
+                "RT",
+                R.color.persona_secondary
+        ));
+        list.add(new Personality(
+                "william_shakespeare",
+                "William Shakespeare",
+                "Playwright & Poet",
+                "1564 – 1616",
+                CATEGORY_WRITERS,
+                "Renowned dramatist whose plays and sonnets profoundly shaped world literature and language.",
+                "We know what we are, but know not what we may be.",
+                "WS",
+                R.color.persona_secondary
+        ));
+
+        // Social Reformers
+        list.add(new Personality(
+                "savitribai_phule",
+                "Savitribai Phule",
+                "Educator & Reformer",
+                "1831 – 1897",
+                CATEGORY_SOCIAL_REFORMERS,
+                "Founded India's first girls' school in Pune and championed women's education and dignity.",
+                "Go, get education; be self-reliant and work.",
+                "SP",
                 R.color.persona_primary
         ));
         list.add(new Personality(
-                "frida_kahlo",
-                "Frida Kahlo",
-                "Painter & Cultural Icon",
-                "1907 – 1954",
-                CATEGORY_ARTISTS,
-                "Transformed personal resilience and Mexican heritage into vivid, iconic portraits.",
-                "Feet, what do I need you for when I have wings to fly?",
-                "FK",
-                R.color.persona_secondary
+                "br_ambedkar",
+                "Dr. B. R. Ambedkar",
+                "Jurist & Constitutional Architect",
+                "1891 – 1956",
+                CATEGORY_SOCIAL_REFORMERS,
+                "Principal architect of the Indian Constitution who fought tirelessly for justice and equality.",
+                "Cultivation of mind should be the ultimate aim of human existence.",
+                "BA",
+                R.color.persona_primary
         ));
         list.add(new Personality(
-                "aryabhata",
-                "Aryabhata",
-                "Mathematician & Astronomer",
-                "476 – 550 CE",
-                CATEGORY_SCIENTISTS,
-                "Pioneered early concepts of zero, trigonometry, and planetary rotation.",
-                "Truth shines with clarity through careful observation and reason.",
-                "AR",
+                "ram_mohan_roy",
+                "Raja Ram Mohan Roy",
+                "Reformist & Scholar",
+                "1772 – 1833",
+                CATEGORY_SOCIAL_REFORMERS,
+                "Pioneered modern education, press freedom, and vital social reforms in 19th-century Bengal.",
+                "Truth and reason illuminate the path toward a just society.",
+                "RR",
+                R.color.persona_primary
+        ));
+
+        // World Leaders
+        list.add(new Personality(
+                "nelson_mandela",
+                "Nelson Mandela",
+                "Anti-Apartheid Leader & President",
+                "1918 – 2013",
+                CATEGORY_WORLD_LEADERS,
+                "Champion of reconciliation and democracy who became South Africa's first Black president.",
+                "It always seems impossible until it's done.",
+                "NM",
                 R.color.persona_tertiary
         ));
+        list.add(new Personality(
+                "abraham_lincoln",
+                "Abraham Lincoln",
+                "16th U.S. President",
+                "1809 – 1865",
+                CATEGORY_WORLD_LEADERS,
+                "Preserved unity and helped end slavery through steady resolve and principled leadership.",
+                "In the end, it's not the years in your life that count. It's the life in your years.",
+                "AL",
+                R.color.persona_tertiary
+        ));
+        list.add(new Personality(
+                "elizabeth_i",
+                "Queen Elizabeth I",
+                "Monarch of England",
+                "1533 – 1603",
+                CATEGORY_WORLD_LEADERS,
+                "Guided the Elizabethan era, fostering cultural flourishing, literature, and maritime exploration.",
+                "I have already joined myself in marriage to a husband, namely the kingdom of England.",
+                "QE",
+                R.color.persona_tertiary
+        ));
+
         return list;
     }
 
     private static List<LearningModule> buildLearningModules() {
         List<LearningModule> list = new ArrayList<>();
         list.add(new LearningModule(
-                "mod_ancient_wisdom",
-                "Voices of Classical Antiquity",
-                "Ancient Era",
+                "mod_indian_leadership",
+                "Pillars of Indian Leadership",
+                "Indian Leaders",
                 "8 min read",
-                "Compare ethical philosophies and scholarship from Alexandria and Sangam Tamilakam.",
-                R.drawable.ic_scroll
+                "Trace governance and vision from Emperor Ashoka to A. P. J. Abdul Kalam.",
+                R.drawable.ic_hourglass
         ));
         list.add(new LearningModule(
-                "mod_renaissance",
-                "Art Meets Science",
-                "Renaissance",
+                "mod_freedom_struggle",
+                "Voices of Independence",
+                "Freedom Fighters",
                 "10 min read",
-                "Discover how curiosity bridged anatomy, geometry, and masterpiece painting.",
-                R.drawable.ic_quill
+                "Explore courage and sacrifice through Mahatma Gandhi, Rani Lakshmibai, and Netaji.",
+                R.drawable.ic_bookmark
         ));
         list.add(new LearningModule(
-                "mod_women_science",
-                "Pioneers of Discovery",
-                "Modern Era",
+                "mod_scientific_breakthroughs",
+                "Minds of Discovery",
+                "Scientists",
                 "7 min read",
-                "Follow Ada Lovelace and Marie Curie from early manuscripts to Nobel breakthroughs.",
+                "Follow C. V. Raman, Ada Lovelace, and Marie Curie across physics and computing.",
                 R.drawable.ic_compass
         ));
         list.add(new LearningModule(
-                "mod_leaders",
-                "Courage in Leadership",
-                "19th–21st Century",
+                "mod_reformers_and_writers",
+                "Pens That Changed Society",
+                "Writers & Reformers",
                 "9 min read",
-                "Reflect on vision, resilience, and public service across changing nations.",
-                R.drawable.ic_hourglass
+                "Learn how Thiruvalluvar, Tagore, and Savitribai Phule transformed culture and education.",
+                R.drawable.ic_quill
         ));
         return list;
     }

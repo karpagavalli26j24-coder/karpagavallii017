@@ -33,10 +33,12 @@
     <string name="welcome_feature_quill_desc">Read memorable words and philosophies that continue to influence the world.</string>
     <string name="welcome_feature_era_title">Eras &amp; Timelines</string>
     <string name="welcome_feature_era_desc">Journey from ancient civilizations to the modern age with ease.</string>
-    <string name="chip_leaders">Leaders</string>
-    <string name="chip_scholars">Scholars</string>
+    <string name="chip_indian_leaders">Indian Leaders</string>
+    <string name="chip_freedom_fighters">Freedom Fighters</string>
     <string name="chip_scientists">Scientists</string>
-    <string name="chip_artists">Artists</string>
+    <string name="chip_writers">Writers</string>
+    <string name="chip_social_reformers">Social Reformers</string>
+    <string name="chip_world_leaders">World Leaders</string>
     <string name="welcome_footer_note">Your pocket archive of remarkable lives</string>
     <string name="action_get_started">Get Started</string>
 

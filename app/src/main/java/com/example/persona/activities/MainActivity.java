@@ -275,14 +275,18 @@ public class MainActivity extends AppCompatActivity {
     private void syncCategoryChip(String category) {
         updatingChipsFromNav = true;
         int chipId = R.id.chip_all;
-        if (ArchiveStore.CATEGORY_LEADERS.equalsIgnoreCase(category)) {
-            chipId = R.id.chip_leaders;
-        } else if (ArchiveStore.CATEGORY_SCHOLARS.equalsIgnoreCase(category)) {
-            chipId = R.id.chip_scholars;
+        if (ArchiveStore.CATEGORY_INDIAN_LEADERS.equalsIgnoreCase(category)) {
+            chipId = R.id.chip_indian_leaders;
+        } else if (ArchiveStore.CATEGORY_FREEDOM_FIGHTERS.equalsIgnoreCase(category)) {
+            chipId = R.id.chip_freedom_fighters;
         } else if (ArchiveStore.CATEGORY_SCIENTISTS.equalsIgnoreCase(category)) {
             chipId = R.id.chip_scientists;
-        } else if (ArchiveStore.CATEGORY_ARTISTS.equalsIgnoreCase(category)) {
-            chipId = R.id.chip_artists;
+        } else if (ArchiveStore.CATEGORY_WRITERS.equalsIgnoreCase(category)) {
+            chipId = R.id.chip_writers;
+        } else if (ArchiveStore.CATEGORY_SOCIAL_REFORMERS.equalsIgnoreCase(category)) {
+            chipId = R.id.chip_social_reformers;
+        } else if (ArchiveStore.CATEGORY_WORLD_LEADERS.equalsIgnoreCase(category)) {
+            chipId = R.id.chip_world_leaders;
         }
         chipGroupCategories.check(chipId);
         updatingChipsFromNav = false;
@@ -402,14 +406,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private static String mapChipIdToCategory(int chipId) {
-        if (chipId == R.id.chip_leaders) {
-            return ArchiveStore.CATEGORY_LEADERS;
-        } else if (chipId == R.id.chip_scholars) {
-            return ArchiveStore.CATEGORY_SCHOLARS;
+        if (chipId == R.id.chip_indian_leaders) {
+            return ArchiveStore.CATEGORY_INDIAN_LEADERS;
+        } else if (chipId == R.id.chip_freedom_fighters) {
+            return ArchiveStore.CATEGORY_FREEDOM_FIGHTERS;
         } else if (chipId == R.id.chip_scientists) {
             return ArchiveStore.CATEGORY_SCIENTISTS;
-        } else if (chipId == R.id.chip_artists) {
-            return ArchiveStore.CATEGORY_ARTISTS;
+        } else if (chipId == R.id.chip_writers) {
+            return ArchiveStore.CATEGORY_WRITERS;
+        } else if (chipId == R.id.chip_social_reformers) {
+            return ArchiveStore.CATEGORY_SOCIAL_REFORMERS;
+        } else if (chipId == R.id.chip_world_leaders) {
+            return ArchiveStore.CATEGORY_WORLD_LEADERS;
         }
         return ArchiveStore.CATEGORY_ALL;
     }

@@ -24,14 +24,29 @@ public class ArchiveFilterTest {
                         "Quote", "AL", 0
                 ),
                 new Personality(
-                        "leo", "Leonardo da Vinci", "Polymath", "1452 - 1519",
-                        ArchiveStore.CATEGORY_ARTISTS, "Renaissance painter and inventor.",
-                        "Quote", "LD", 0
+                        "tagore", "Rabindranath Tagore", "Poet", "1861 - 1941",
+                        ArchiveStore.CATEGORY_WRITERS, "Nobel laureate in literature.",
+                        "Quote", "RT", 0
                 ),
                 new Personality(
                         "kalam", "A. P. J. Abdul Kalam", "President", "1931 - 2015",
-                        ArchiveStore.CATEGORY_LEADERS, "Aerospace scientist and leader.",
+                        ArchiveStore.CATEGORY_INDIAN_LEADERS, "Aerospace scientist and leader.",
                         "Quote", "AK", 0
+                ),
+                new Personality(
+                        "gandhi", "Mahatma Gandhi", "Freedom Leader", "1869 - 1948",
+                        ArchiveStore.CATEGORY_FREEDOM_FIGHTERS, "Led nonviolent independence movement.",
+                        "Quote", "MG", 0
+                ),
+                new Personality(
+                        "phule", "Savitribai Phule", "Reformer", "1831 - 1897",
+                        ArchiveStore.CATEGORY_SOCIAL_REFORMERS, "Champion of women's education.",
+                        "Quote", "SP", 0
+                ),
+                new Personality(
+                        "mandela", "Nelson Mandela", "President", "1918 - 2013",
+                        ArchiveStore.CATEGORY_WORLD_LEADERS, "Anti-apartheid leader and statesman.",
+                        "Quote", "NM", 0
                 )
         );
     }
@@ -41,16 +56,22 @@ public class ArchiveFilterTest {
         List<Personality> result = ArchiveStore.filterPersonalities(
                 sample, ArchiveStore.CATEGORY_ALL, ""
         );
-        assertEquals(3, result.size());
+        assertEquals(6, result.size());
     }
 
     @Test
     public void filterByCategory_returnsMatchingOnly() {
-        List<Personality> result = ArchiveStore.filterPersonalities(
-                sample, ArchiveStore.CATEGORY_ARTISTS, ""
+        List<Personality> writers = ArchiveStore.filterPersonalities(
+                sample, ArchiveStore.CATEGORY_WRITERS, ""
         );
-        assertEquals(1, result.size());
-        assertEquals("leo", result.get(0).getId());
+        assertEquals(1, writers.size());
+        assertEquals("tagore", writers.get(0).getId());
+
+        List<Personality> reformers = ArchiveStore.filterPersonalities(
+                sample, ArchiveStore.CATEGORY_SOCIAL_REFORMERS, ""
+        );
+        assertEquals(1, reformers.size());
+        assertEquals("phule", reformers.get(0).getId());
     }
 
     @Test
@@ -71,15 +92,19 @@ public class ArchiveFilterTest {
     @Test
     public void filterByCategoryAndQuery_intersectsResults() {
         List<Personality> result = ArchiveStore.filterPersonalities(
-                sample, ArchiveStore.CATEGORY_SCIENTISTS, "painter"
+                sample, ArchiveStore.CATEGORY_SCIENTISTS, "nonviolent"
         );
         assertEquals(0, result.size());
     }
 
     @Test
     public void countByCategory_returnsAccurateCounts() {
-        assertEquals(3, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_ALL));
-        assertEquals(1, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_LEADERS));
-        assertEquals(0, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_SCHOLARS));
+        assertEquals(6, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_ALL));
+        assertEquals(1, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_INDIAN_LEADERS));
+        assertEquals(1, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_FREEDOM_FIGHTERS));
+        assertEquals(1, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_SCIENTISTS));
+        assertEquals(1, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_WRITERS));
+        assertEquals(1, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_SOCIAL_REFORMERS));
+        assertEquals(1, ArchiveStore.countByCategory(sample, ArchiveStore.CATEGORY_WORLD_LEADERS));
     }
 }
