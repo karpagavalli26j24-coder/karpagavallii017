@@ -77,4 +77,22 @@
     <string name="error_email_exists">An account with this email already exists.</string>
     <string name="msg_register_success">Account created! Welcome, %1$s.</string>
     <string name="prompt_have_account">Already have an account?</string>
+
+    <!-- Forgot Password Screen -->
+    <string name="forgot_eyebrow">ACCOUNT RECOVERY</string>
+    <string name="forgot_subtitle">Enter your registered email address to receive a 6-digit recovery code.</string>
+    <string name="action_send_code">Send Recovery Code</string>
+    <string name="action_resend_code">Resend Code</string>
+    <string name="action_reset_password">Reset Password</string>
+    <string name="action_back_to_login">Back to Sign In</string>
+    <string name="hint_reset_code">6-digit recovery code</string>
+    <string name="hint_new_password">New password</string>
+    <string name="hint_confirm_new_password">Confirm new password</string>
+    <string name="error_account_not_found">No account found with this email address.</string>
+    <string name="error_reset_code_required">Please enter the 6-digit recovery code.</string>
+    <string name="error_reset_code_invalid">Recovery code does not match. Please try again.</string>
+    <string name="msg_code_sent_banner">Recovery code sent to %1$s.\nOffline demo code: %2$s</string>
+    <string name="msg_code_resent">A new recovery code has been sent: %1$s</string>
+    <string name="msg_password_reset_success">Password updated successfully. You can now sign in with your new password.</string>
+    <string name="title_password_reset_done">Password Updated</string>
 </resources>

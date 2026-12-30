@@ -29,6 +29,7 @@ public class AuthManager {
     private static final String SALT = "persona_archive_v1_";
     private static final int MIN_NAME_LENGTH = 2;
     private static final int MIN_PASSWORD_LENGTH = 6;
+    private static final int RESET_CODE_LENGTH = 6;
 
     private static final Pattern EMAIL_PATTERN = Pattern.compile(
             "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
@@ -72,6 +73,36 @@ public class AuthManager {
 
     public static boolean doPasswordsMatch(String password, String confirmPassword) {
         return password != null && confirmPassword != null && password.equals(confirmPassword);
+    }
+
+    public static boolean isValidResetCode(String code) {
+        if (code == null) {
+            return false;
+        }
+        String trimmed = code.trim();
+        if (trimmed.length() != RESET_CODE_LENGTH) {
+            return false;
+        }
+        for (int i = 0; i < trimmed.length(); i++) {
+            if (!Character.isDigit(trimmed.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean resetPassword(String email, String newPassword) {
+        if (!isValidEmail(email) || !isValidPassword(newPassword)) {
+            return false;
+        }
+        String normalized = normalizeEmail(email);
+        if (!prefs.contains(passwordKey(normalized))) {
+            return false;
+        }
+        prefs.edit()
+                .putString(passwordKey(normalized), hashPassword(normalized, newPassword))
+                .apply();
+        return true;
     }
 
     public boolean accountExists(String email) {

@@ -56,6 +56,10 @@ app/src/main/
 - **Registration UI (`RegisterActivity` / `activity_register.xml`):** Historical card form with **Full Name**, **Email**, **Password**, and **Confirm Password** fields, password toggles, **Create Account** button, and a **Sign In** link back to `LoginActivity`.
 - **Validation & Persistence:** Validates all four fields with real-time error clearing, checks for duplicate email addresses, saves accounts locally with salted SHA-256 hashes in `AuthManager`, starts a session, and clears the auth back stack when navigating to `MainActivity`.
 
+### Forgot Password Screen (Phase 8)
+- **Account Recovery (`ForgotPasswordActivity` / `activity_forgot_password.xml`):** Two-step offline recovery flow — (1) validates the email format and checks account existence, then generates a 6-digit recovery code (displayed for offline testing); (2) verifies the code, validates the new password and confirmation, and updates the salted SHA-256 hash via `AuthManager.resetPassword()`.
+- **Polish:** Prefills any email entered on `LoginActivity`, supports **Resend Code**, and returns cleanly to sign in after reset.
+
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.
 2. Choose this repository folder containing `settings.gradle.kts`.

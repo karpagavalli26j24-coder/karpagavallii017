@@ -60,4 +60,15 @@ public class AuthValidatorTest {
         assertFalse(AuthManager.doPasswordsMatch(null, "Persona123"));
         assertFalse(AuthManager.doPasswordsMatch("Persona123", null));
     }
+
+    @Test
+    public void resetCodeValidation_worksCorrectly() {
+        assertTrue(AuthManager.isValidResetCode("123456"));
+        assertTrue(AuthManager.isValidResetCode(" 004921 "));
+        assertFalse(AuthManager.isValidResetCode(null));
+        assertFalse(AuthManager.isValidResetCode(""));
+        assertFalse(AuthManager.isValidResetCode("12345"));
+        assertFalse(AuthManager.isValidResetCode("1234567"));
+        assertFalse(AuthManager.isValidResetCode("12ab56"));
+    }
 }

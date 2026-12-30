@@ -18,7 +18,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.persona.R;
 import com.example.persona.database.AuthManager;
 import com.google.android.material.checkbox.MaterialCheckBox;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -73,9 +72,19 @@ public class LoginActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.btn_sign_in).setOnClickListener(v -> attemptLogin());
-        findViewById(R.id.btn_forgot_password).setOnClickListener(v -> showForgotPasswordDialog());
+        findViewById(R.id.btn_forgot_password).setOnClickListener(v -> openForgotPasswordScreen());
         findViewById(R.id.btn_fill_demo).setOnClickListener(v -> fillDemoCredentials());
         findViewById(R.id.btn_go_to_register).setOnClickListener(v -> openRegisterScreen());
+    }
+
+    private void openForgotPasswordScreen() {
+        Intent intent = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
+        String email = getText(etEmail).trim();
+        if (!email.isEmpty()) {
+            intent.putExtra(ForgotPasswordActivity.EXTRA_PREFILL_EMAIL, email);
+        }
+        startActivity(intent);
+        applySmoothTransition();
     }
 
     private void openRegisterScreen() {
@@ -137,14 +146,6 @@ public class LoginActivity extends AppCompatActivity {
         startActivity(intent);
         applySmoothTransition();
         finish();
-    }
-
-    private void showForgotPasswordDialog() {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.forgot_password_title)
-                .setMessage(R.string.forgot_password_message)
-                .setPositiveButton(R.string.action_ok, null)
-                .show();
     }
 
     private void hideKeyboard() {
