@@ -31,7 +31,7 @@ public class WelcomeActivity extends AppCompatActivity {
         });
 
         startEntryAnimations();
-        findViewById(R.id.btn_get_started).setOnClickListener(v -> openMainScreen());
+        findViewById(R.id.btn_get_started).setOnClickListener(v -> openLoginScreen());
     }
 
     private void startEntryAnimations() {
@@ -48,8 +48,8 @@ public class WelcomeActivity extends AppCompatActivity {
     }
 
     @SuppressWarnings("deprecation")
-    private void openMainScreen() {
-        startActivity(new Intent(WelcomeActivity.this, MainActivity.class));
+    private void openLoginScreen() {
+        startActivity(new Intent(WelcomeActivity.this, LoginActivity.class));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             overrideActivityTransition(
                     OVERRIDE_TRANSITION_OPEN,

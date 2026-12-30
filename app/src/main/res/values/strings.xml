@@ -39,4 +39,26 @@
     <string name="chip_artists">Artists</string>
     <string name="welcome_footer_note">Your pocket archive of remarkable lives</string>
     <string name="action_get_started">Get Started</string>
+
+    <!-- Login Screen -->
+    <string name="login_eyebrow">ARCHIVE ACCESS</string>
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Sign in to continue exploring historical personalities.</string>
+    <string name="hint_email">Email address</string>
+    <string name="hint_password">Password</string>
+    <string name="label_remember_me">Remember me</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="action_sign_in">Sign In</string>
+    <string name="error_email_required">Please enter your email address.</string>
+    <string name="error_email_invalid">Please enter a valid email address.</string>
+    <string name="error_password_required">Please enter your password.</string>
+    <string name="error_password_short">Password must be at least 6 characters.</string>
+    <string name="error_invalid_credentials">Invalid email or password. Try the demo account below.</string>
+    <string name="msg_login_success">Signed in as %1$s</string>
+    <string name="login_demo_title">Demo Account</string>
+    <string name="login_demo_credentials">Email: historian@persona.app\nPassword: Persona123</string>
+    <string name="action_fill_demo">Use Demo</string>
+    <string name="forgot_password_title">Reset Password</string>
+    <string name="forgot_password_message">This version uses an offline local archive. Sign in with the demo account shown on the login screen to continue.</string>
+    <string name="action_ok">OK</string>
 </resources>

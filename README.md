@@ -44,7 +44,13 @@ app/src/main/
 ### Splash & Welcome Flow (Phase 4 & 5)
 - **Splash Screen (`SplashActivity` / `activity_splash.xml`):** Launch screen with `Theme.Persona.Splash` (prevents white flash), animated crest logo (`splash_logo_in.xml`), serif app name, ornamental divider, and tagline (`splash_text_in.xml`).
 - **Smooth Navigation:** Automatically transitions after 2 seconds to `WelcomeActivity` with a cross-fade (`fade_in.xml` / `fade_out.xml`) and cleans up callbacks in `onDestroy()`.
-- **Welcome Screen (`WelcomeActivity` / `activity_welcome.xml`):** Introduces `persona` as a historical personalities archive with crest emblem, serif headline, category chips (`Leaders`, `Scholars`, `Scientists`, `Artists`), three highlights (**Inspiring Biographies**, **Timeless Quotes**, **Eras & Timelines**), entry animations, and a **Get Started** button transitioning smoothly to `MainActivity`.
+- **Welcome Screen (`WelcomeActivity` / `activity_welcome.xml`):** Introduces `persona` as a historical personalities archive with crest emblem, serif headline, category chips (`Leaders`, `Scholars`, `Scientists`, `Artists`), three highlights (**Inspiring Biographies**, **Timeless Quotes**, **Eras & Timelines**), entry animations, and a **Get Started** button transitioning smoothly to `LoginActivity`.
+
+### Login Screen (Phase 6)
+- **Login UI (`LoginActivity` / `activity_login.xml`):** Modern historical card form featuring outlined email and password `TextInputLayout` fields, password visibility toggle, **Remember me** checkbox, **Forgot password?** dialog, **Sign In** button, and a **Demo Account** helper card with one-tap **Use Demo**.
+- **Validation & Local Auth (`database/AuthManager.java`):** Validates email format and password length (min 6 chars) with real-time error clearing; authenticates against salted SHA-256 hashes stored in `SharedPreferences`; persists session when **Remember me** is checked so returning users bypass onboarding.
+- **Demo Account:** `historian@persona.app` / `Persona123`
+- **Unit Tests:** `AuthValidatorTest` verifies valid and invalid email/password rules.
 
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.

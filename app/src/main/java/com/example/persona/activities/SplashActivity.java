@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.persona.R;
+import com.example.persona.database.AuthManager;
 
 public class SplashActivity extends AppCompatActivity {
 
@@ -65,7 +66,11 @@ public class SplashActivity extends AppCompatActivity {
         }
         hasNavigated = true;
 
-        Intent intent = new Intent(SplashActivity.this, WelcomeActivity.class);
+        AuthManager authManager = new AuthManager(this);
+        Class<?> nextScreen = authManager.isLoggedIn()
+                ? MainActivity.class
+                : WelcomeActivity.class;
+        Intent intent = new Intent(SplashActivity.this, nextScreen);
         startActivity(intent);
         applySmoothTransition();
         finish();
