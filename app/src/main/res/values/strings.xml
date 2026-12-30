@@ -61,4 +61,20 @@
     <string name="forgot_password_title">Reset Password</string>
     <string name="forgot_password_message">This version uses an offline local archive. Sign in with the demo account shown on the login screen to continue.</string>
     <string name="action_ok">OK</string>
+    <string name="prompt_no_account">New to persona?</string>
+    <string name="action_create_account">Create Account</string>
+
+    <!-- Registration Screen -->
+    <string name="register_eyebrow">NEW MEMBER</string>
+    <string name="register_title">Join the Archive</string>
+    <string name="register_subtitle">Create your account to explore and save historical personalities.</string>
+    <string name="hint_full_name">Full name</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="error_name_required">Please enter your full name.</string>
+    <string name="error_name_short">Name must be at least 2 characters.</string>
+    <string name="error_confirm_password_required">Please confirm your password.</string>
+    <string name="error_passwords_mismatch">Passwords do not match.</string>
+    <string name="error_email_exists">An account with this email already exists.</string>
+    <string name="msg_register_success">Account created! Welcome, %1$s.</string>
+    <string name="prompt_have_account">Already have an account?</string>
 </resources>

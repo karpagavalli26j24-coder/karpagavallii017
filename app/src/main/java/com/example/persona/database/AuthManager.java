@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
- * Local offline authentication and session store backed by SharedPreferences.
+ * Local offline authentication, registration, and session store backed by SharedPreferences.
  */
 public class AuthManager {
 
@@ -18,12 +18,16 @@ public class AuthManager {
     private static final String KEY_LOGGED_IN = "is_logged_in";
     private static final String KEY_REMEMBER_ME = "remember_me";
     private static final String KEY_USER_EMAIL = "current_user_email";
+    private static final String KEY_USER_NAME = "current_user_name";
     private static final String KEY_PASSWORD_PREFIX = "pw_hash_";
+    private static final String KEY_NAME_PREFIX = "user_name_";
 
     // Pre-seeded local demo account for offline testing (stored hashed with salt).
+    public static final String DEMO_NAME = "Archive Historian";
     public static final String DEMO_EMAIL = "historian@persona.app";
     public static final String DEMO_PASSWORD_PLAIN_HINT = "Persona123";
     private static final String SALT = "persona_archive_v1_";
+    private static final int MIN_NAME_LENGTH = 2;
     private static final int MIN_PASSWORD_LENGTH = 6;
 
     private static final Pattern EMAIL_PATTERN = Pattern.compile(
@@ -43,8 +47,15 @@ public class AuthManager {
         if (!prefs.contains(key)) {
             prefs.edit()
                     .putString(key, hashPassword(DEMO_EMAIL, DEMO_PASSWORD_PLAIN_HINT))
+                    .putString(nameKey(DEMO_EMAIL), DEMO_NAME)
                     .apply();
+        } else if (!prefs.contains(nameKey(DEMO_EMAIL))) {
+            prefs.edit().putString(nameKey(DEMO_EMAIL), DEMO_NAME).apply();
         }
+    }
+
+    public static boolean isValidName(String name) {
+        return name != null && name.trim().length() >= MIN_NAME_LENGTH;
     }
 
     public static boolean isValidEmail(String email) {
@@ -57,6 +68,32 @@ public class AuthManager {
 
     public static boolean isValidPassword(String password) {
         return password != null && password.length() >= MIN_PASSWORD_LENGTH;
+    }
+
+    public static boolean doPasswordsMatch(String password, String confirmPassword) {
+        return password != null && confirmPassword != null && password.equals(confirmPassword);
+    }
+
+    public boolean accountExists(String email) {
+        if (!isValidEmail(email)) {
+            return false;
+        }
+        return prefs.contains(passwordKey(normalizeEmail(email)));
+    }
+
+    public boolean registerUser(String name, String email, String password) {
+        if (!isValidName(name) || !isValidEmail(email) || !isValidPassword(password)) {
+            return false;
+        }
+        String normalized = normalizeEmail(email);
+        if (prefs.contains(passwordKey(normalized))) {
+            return false;
+        }
+        prefs.edit()
+                .putString(passwordKey(normalized), hashPassword(normalized, password))
+                .putString(nameKey(normalized), name.trim())
+                .apply();
+        return true;
     }
 
     public boolean authenticate(String email, String password) {
@@ -76,10 +113,13 @@ public class AuthManager {
     }
 
     public void createSession(String email, boolean rememberMe) {
+        String normalized = normalizeEmail(email);
+        String displayName = prefs.getString(nameKey(normalized), "");
         prefs.edit()
                 .putBoolean(KEY_LOGGED_IN, rememberMe)
                 .putBoolean(KEY_REMEMBER_ME, rememberMe)
-                .putString(KEY_USER_EMAIL, normalizeEmail(email))
+                .putString(KEY_USER_EMAIL, normalized)
+                .putString(KEY_USER_NAME, displayName)
                 .apply();
     }
 
@@ -92,11 +132,16 @@ public class AuthManager {
         return prefs.getString(KEY_USER_EMAIL, "");
     }
 
+    public String getCurrentUserName() {
+        return prefs.getString(KEY_USER_NAME, "");
+    }
+
     public void logout() {
         prefs.edit()
                 .putBoolean(KEY_LOGGED_IN, false)
                 .putBoolean(KEY_REMEMBER_ME, false)
                 .remove(KEY_USER_EMAIL)
+                .remove(KEY_USER_NAME)
                 .apply();
     }
 
@@ -121,5 +166,9 @@ public class AuthManager {
 
     private static String passwordKey(String normalizedEmail) {
         return KEY_PASSWORD_PREFIX + normalizedEmail;
+    }
+
+    private static String nameKey(String normalizedEmail) {
+        return KEY_NAME_PREFIX + normalizedEmail;
     }
 }

@@ -75,6 +75,12 @@ public class LoginActivity extends AppCompatActivity {
         findViewById(R.id.btn_sign_in).setOnClickListener(v -> attemptLogin());
         findViewById(R.id.btn_forgot_password).setOnClickListener(v -> showForgotPasswordDialog());
         findViewById(R.id.btn_fill_demo).setOnClickListener(v -> fillDemoCredentials());
+        findViewById(R.id.btn_go_to_register).setOnClickListener(v -> openRegisterScreen());
+    }
+
+    private void openRegisterScreen() {
+        startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
+        applySmoothTransition();
     }
 
     private void fillDemoCredentials() {

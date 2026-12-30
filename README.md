@@ -50,7 +50,11 @@ app/src/main/
 - **Login UI (`LoginActivity` / `activity_login.xml`):** Modern historical card form featuring outlined email and password `TextInputLayout` fields, password visibility toggle, **Remember me** checkbox, **Forgot password?** dialog, **Sign In** button, and a **Demo Account** helper card with one-tap **Use Demo**.
 - **Validation & Local Auth (`database/AuthManager.java`):** Validates email format and password length (min 6 chars) with real-time error clearing; authenticates against salted SHA-256 hashes stored in `SharedPreferences`; persists session when **Remember me** is checked so returning users bypass onboarding.
 - **Demo Account:** `historian@persona.app` / `Persona123`
-- **Unit Tests:** `AuthValidatorTest` verifies valid and invalid email/password rules.
+- **Unit Tests:** `AuthValidatorTest` verifies valid and invalid name, email, password, and confirm-password rules.
+
+### Registration Screen (Phase 7)
+- **Registration UI (`RegisterActivity` / `activity_register.xml`):** Historical card form with **Full Name**, **Email**, **Password**, and **Confirm Password** fields, password toggles, **Create Account** button, and a **Sign In** link back to `LoginActivity`.
+- **Validation & Persistence:** Validates all four fields with real-time error clearing, checks for duplicate email addresses, saves accounts locally with salted SHA-256 hashes in `AuthManager`, starts a session, and clears the auth back stack when navigating to `MainActivity`.
 
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.

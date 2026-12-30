@@ -10,6 +10,20 @@ import static org.junit.Assert.assertTrue;
 public class AuthValidatorTest {
 
     @Test
+    public void validName_returnsTrue() {
+        assertTrue(AuthManager.isValidName("Ada Lovelace"));
+        assertTrue(AuthManager.isValidName("  Al  "));
+    }
+
+    @Test
+    public void invalidName_returnsFalse() {
+        assertFalse(AuthManager.isValidName(null));
+        assertFalse(AuthManager.isValidName(""));
+        assertFalse(AuthManager.isValidName("   "));
+        assertFalse(AuthManager.isValidName("A"));
+    }
+
+    @Test
     public void validEmail_returnsTrue() {
         assertTrue(AuthManager.isValidEmail("historian@persona.app"));
         assertTrue(AuthManager.isValidEmail("  user.name+1@example.co.uk  "));
@@ -36,5 +50,14 @@ public class AuthValidatorTest {
         assertFalse(AuthManager.isValidPassword(null));
         assertFalse(AuthManager.isValidPassword(""));
         assertFalse(AuthManager.isValidPassword("12345"));
+    }
+
+    @Test
+    public void passwordsMatch_worksCorrectly() {
+        assertTrue(AuthManager.doPasswordsMatch("Persona123", "Persona123"));
+        assertFalse(AuthManager.doPasswordsMatch("Persona123", "persona123"));
+        assertFalse(AuthManager.doPasswordsMatch("Persona123", ""));
+        assertFalse(AuthManager.doPasswordsMatch(null, "Persona123"));
+        assertFalse(AuthManager.doPasswordsMatch("Persona123", null));
     }
 }

@@ -162,6 +162,31 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Create Account Link -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/prompt_no_account"
+                android:textAppearance="@style/TextAppearance.Persona.Caption" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_go_to_register"
+                style="@style/Widget.Persona.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:text="@string/action_create_account" />
+
+        </LinearLayout>
+
         <!-- Demo Credentials Card -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Persona.Card.Elevated"
