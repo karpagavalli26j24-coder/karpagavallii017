@@ -235,6 +235,15 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btn_browse_home).setOnClickListener(
                 v -> bottomNav.setSelectedItemId(R.id.nav_home)
         );
+        findViewById(R.id.btn_open_search_home).setOnClickListener(v -> openSearchScreen());
+        findViewById(R.id.btn_open_search_categories).setOnClickListener(v -> openSearchScreen());
+        findViewById(R.id.btn_reset_home_search).setOnClickListener(v -> {
+            selectedCategory = ArchiveStore.CATEGORY_ALL;
+            currentQuery = "";
+            syncCategoryChip(selectedCategory);
+            etSearch.setText("");
+            refreshHomeList();
+        });
         findViewById(R.id.card_stat_favorites).setOnClickListener(
                 v -> bottomNav.setSelectedItemId(R.id.nav_favorites)
         );
@@ -366,6 +375,20 @@ public class MainActivity extends AppCompatActivity {
     private void refreshProfileStats() {
         tvStatFavorites.setText(String.valueOf(archiveStore.getFavoriteIds().size()));
         tvStatLessons.setText(String.valueOf(archiveStore.getCompletedLessonIds().size()));
+    }
+
+    @SuppressWarnings("deprecation")
+    private void openSearchScreen() {
+        startActivity(new Intent(MainActivity.this, SearchActivity.class));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(
+                    OVERRIDE_TRANSITION_OPEN,
+                    R.anim.fade_in,
+                    R.anim.fade_out
+            );
+        } else {
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        }
     }
 
     @SuppressWarnings("deprecation")

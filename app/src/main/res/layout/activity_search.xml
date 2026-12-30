@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/search_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    tools:context=".activities.SearchActivity">
+
+    <!-- Top App Bar -->
+    <LinearLayout
+        android:id="@+id/search_top_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_sm"
+        android:paddingVertical="@dimen/spacing_sm"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_search_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_back"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:layout_weight="1"
+            android:text="@string/search_screen_title"
+            android:textAppearance="@style/TextAppearance.Persona.Title" />
+
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/search_top_bar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingTop="@dimen/spacing_xs"
+            android:paddingBottom="@dimen/spacing_xl">
+
+            <!-- Search Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_search_page"
+                style="@style/Widget.Persona.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/search_hint_full"
+                app:boxBackgroundColor="?attr/colorSurface"
+                app:endIconMode="clear_text"
+                app:startIconDrawable="@drawable/ic_search">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_search_page"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.Persona.Body" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Category Filter Chips -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chip_group_search_categories"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/search_chip_all"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/cat_all"
+                        android:textColor="@color/category_chip_text"
+                        app:checkedIconVisible="false"
+                        app:chipBackgroundColor="@color/category_chip_bg"
+                        app:chipStrokeColor="?attr/colorOutlineVariant" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/search_chip_indian_leaders"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chip_indian_leaders"
+                        android:textColor="@color/category_chip_text"
+                        app:checkedIconVisible="false"
+                        app:chipBackgroundColor="@color/category_chip_bg"
+                        app:chipStrokeColor="?attr/colorOutlineVariant" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/search_chip_freedom_fighters"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chip_freedom_fighters"
+                        android:textColor="@color/category_chip_text"
+                        app:checkedIconVisible="false"
+                        app:chipBackgroundColor="@color/category_chip_bg"
+                        app:chipStrokeColor="?attr/colorOutlineVariant" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/search_chip_scientists"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chip_scientists"
+                        android:textColor="@color/category_chip_text"
+                        app:checkedIconVisible="false"
+                        app:chipBackgroundColor="@color/category_chip_bg"
+                        app:chipStrokeColor="?attr/colorOutlineVariant" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/search_chip_writers"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chip_writers"
+                        android:textColor="@color/category_chip_text"
+                        app:checkedIconVisible="false"
+                        app:chipBackgroundColor="@color/category_chip_bg"
+                        app:chipStrokeColor="?attr/colorOutlineVariant" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/search_chip_social_reformers"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chip_social_reformers"
+                        android:textColor="@color/category_chip_text"
+                        app:checkedIconVisible="false"
+                        app:chipBackgroundColor="@color/category_chip_bg"
+                        app:chipStrokeColor="?attr/colorOutlineVariant" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/search_chip_world_leaders"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chip_world_leaders"
+                        android:textColor="@color/category_chip_text"
+                        app:checkedIconVisible="false"
+                        app:chipBackgroundColor="@color/category_chip_bg"
+                        app:chipStrokeColor="?attr/colorOutlineVariant" />
+
+                </com.google.android.material.chip.ChipGroup>
+
+            </HorizontalScrollView>
+
+            <!-- Quick Suggestions -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:text="@string/section_quick_search"
+                android:textAppearance="@style/TextAppearance.Persona.Overline"
+                android:textColor="?attr/colorPrimary" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/quick_kalam"
+                        style="@style/Widget.Persona.EraChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:text="@string/quick_kalam" />
+
+                    <TextView
+                        android:id="@+id/quick_gandhi"
+                        style="@style/Widget.Persona.EraChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/spacing_xs"
+                        android:text="@string/quick_gandhi" />
+
+                    <TextView
+                        android:id="@+id/quick_raman"
+                        style="@style/Widget.Persona.EraChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/spacing_xs"
+                        android:text="@string/quick_raman" />
+
+                    <TextView
+                        android:id="@+id/quick_lovelace"
+                        style="@style/Widget.Persona.EraChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/spacing_xs"
+                        android:text="@string/quick_lovelace" />
+
+                    <TextView
+                        android:id="@+id/quick_tagore"
+                        style="@style/Widget.Persona.EraChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/spacing_xs"
+                        android:text="@string/quick_tagore" />
+
+                    <TextView
+                        android:id="@+id/quick_mandela"
+                        style="@style/Widget.Persona.EraChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_xs"
+                        android:text="@string/quick_mandela" />
+
+                </LinearLayout>
+
+            </HorizontalScrollView>
+
+            <!-- Results Header -->
+            <TextView
+                android:id="@+id/tv_search_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:layout_marginBottom="@dimen/spacing_sm"
+                android:textAppearance="@style/TextAppearance.Persona.Caption"
+                tools:text="18 found" />
+
+            <!-- Search Results RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_search_results"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <!-- Empty State -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_search_empty"
+                style="@style/Widget.Persona.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_xl">
+
+                    <ImageView
+                        style="@style/Widget.Persona.IconBadge"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_search" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:text="@string/empty_search_title"
+                        android:textAppearance="@style/TextAppearance.Persona.Title" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:gravity="center"
+                        android:text="@string/empty_search_subtitle"
+                        android:textAppearance="@style/TextAppearance.Persona.Caption" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_reset_search"
+                        style="@style/Widget.Persona.Button.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:text="@string/action_reset_search" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

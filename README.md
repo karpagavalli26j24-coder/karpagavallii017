@@ -85,6 +85,11 @@ app/src/main/
 - **Visual Timeline Rail (`item_timeline_event.xml` / `bg_timeline_dot.xml`):** Antique-gold vertical connecting line with ringed burgundy milestone dots, year pill badges, serif event headings, and descriptions.
 - **Timeline Unit Tests:** `TimelineDataTest` verifies all 18 personalities have complete, multi-event timelines.
 
+### Search Feature (Phase 16)
+- **Dedicated Search Screen (`SearchActivity` / `activity_search.xml`):** Accessible from the search icon on both **Home** and **Categories** tabs, with auto-focused input, live results status (`"X results for ..."`), **Category** filter chips (`All` + 6 categories), **Quick Search** suggestion chips (`Kalam`, `Gandhi`, `Raman`, `Lovelace`, `Tagore`, `Mandela`), and empty-state **Reset Search**.
+- **Multi-Token Search (`ArchiveStore.filterPersonalities`):** Case-insensitive matching across personality **name**, **category**, role, era, summary, and historical importance, unit-tested by `SearchFunctionTest`.
+- **Inline Home Search:** Remains live with instant filtering and a **Reset Search** button on empty results.
+
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.
 2. Choose this repository folder containing `settings.gradle.kts`.

@@ -170,4 +170,19 @@
     <string name="action_share_profile">Share Profile</string>
     <string name="share_chooser_title">Share personality profile</string>
     <string name="format_share_text">%1$s (%2$s — %3$s)\n\n%4$s\n\nHistorical Importance:\n%5$s\n\n\"%6$s\"\n\n— Shared via persona</string>
+
+    <!-- Phase 16: Search Screen -->
+    <string name="search_screen_title">Search Archive</string>
+    <string name="search_hint_full">Search by name or category…</string>
+    <string name="cd_open_search">Open search</string>
+    <string name="section_quick_search">Quick Search</string>
+    <string name="action_reset_search">Reset Search</string>
+    <string name="format_search_results_for">%1$d results for \"%2$s\"</string>
+    <string name="format_search_results_category">%1$d in %2$s</string>
+    <string name="quick_kalam">Kalam</string>
+    <string name="quick_gandhi">Gandhi</string>
+    <string name="quick_raman">Raman</string>
+    <string name="quick_lovelace">Lovelace</string>
+    <string name="quick_tagore">Tagore</string>
+    <string name="quick_mandela">Mandela</string>
 </resources>

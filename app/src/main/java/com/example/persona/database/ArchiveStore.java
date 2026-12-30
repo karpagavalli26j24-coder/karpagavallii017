@@ -203,6 +203,9 @@ public class ArchiveStore {
         List<Personality> filtered = new ArrayList<>();
         String normalizedCategory = category == null ? CATEGORY_ALL : category.trim();
         String normalizedQuery = query == null ? "" : query.trim().toLowerCase(Locale.US);
+        String[] tokens = normalizedQuery.isEmpty()
+                ? new String[0]
+                : normalizedQuery.split("\\s+");
 
         for (Personality p : source) {
             boolean matchesCategory = CATEGORY_ALL.equalsIgnoreCase(normalizedCategory)
@@ -210,20 +213,26 @@ public class ArchiveStore {
             if (!matchesCategory) {
                 continue;
             }
-            if (normalizedQuery.isEmpty() || matchesQuery(p, normalizedQuery)) {
+            if (tokens.length == 0 || matchesAllTokens(p, tokens)) {
                 filtered.add(p);
             }
         }
         return filtered;
     }
 
-    private static boolean matchesQuery(Personality p, String q) {
-        return p.getName().toLowerCase(Locale.US).contains(q)
-                || p.getRole().toLowerCase(Locale.US).contains(q)
-                || p.getEra().toLowerCase(Locale.US).contains(q)
-                || p.getCategory().toLowerCase(Locale.US).contains(q)
-                || p.getSummary().toLowerCase(Locale.US).contains(q)
-                || p.getHistoricalImportance().toLowerCase(Locale.US).contains(q);
+    private static boolean matchesAllTokens(Personality p, String[] tokens) {
+        String searchable = (p.getName() + " "
+                + p.getCategory() + " "
+                + p.getRole() + " "
+                + p.getEra() + " "
+                + p.getSummary() + " "
+                + p.getHistoricalImportance()).toLowerCase(Locale.US);
+        for (String token : tokens) {
+            if (!searchable.contains(token)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static List<Personality> buildPersonalities() {
