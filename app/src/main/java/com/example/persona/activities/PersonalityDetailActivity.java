@@ -13,14 +13,19 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.persona.R;
+import com.example.persona.adapter.TimelineAdapter;
 import com.example.persona.database.ArchiveStore;
 import com.example.persona.models.Biography;
 import com.example.persona.models.Personality;
+import com.example.persona.models.TimelineEvent;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.util.List;
 import java.util.Locale;
 
 public class PersonalityDetailActivity extends AppCompatActivity {
@@ -99,6 +104,13 @@ public class PersonalityDetailActivity extends AppCompatActivity {
         }
 
         tvQuote.setText(getString(R.string.format_quote, personality.getQuote()));
+
+        List<TimelineEvent> timelineEvents = archiveStore.getTimeline(personality.getId());
+        TimelineAdapter timelineAdapter = new TimelineAdapter();
+        RecyclerView rvTimeline = findViewById(R.id.rv_timeline);
+        rvTimeline.setLayoutManager(new LinearLayoutManager(this));
+        rvTimeline.setAdapter(timelineAdapter);
+        timelineAdapter.submitData(timelineEvents);
     }
 
     private void attachListeners() {

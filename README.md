@@ -80,6 +80,11 @@ app/src/main/
 - **Detailed Personality Profile & Biography (`PersonalityDetailActivity` / `activity_personality_detail.xml`):** Dedicated full-screen profile showing the enlarged portrait, **name**, role, category badge, **birth date** and **death date** cards, **overview**, full **biography** (`Biography` / `BiographyData` covering **Early Life**, **Education**, **Major Achievements**, **Key Contributions**, and **Historical Importance** for all 18 figures), **memorable quote**, synced **Save to Favorites** toggle, and **Share Profile** action.
 - **Biography Unit Tests:** `BiographyDataTest` validates that all 18 biographies contain complete, non-empty sections.
 
+### Historical Timeline (Phase 15)
+- **Chronological Life Timelines (`TimelineEvent` / `TimelineData` / `TimelineAdapter`):** Displays 5 key events and achievements in chronological order for each of the **18 personalities** inside `PersonalityDetailActivity`.
+- **Visual Timeline Rail (`item_timeline_event.xml` / `bg_timeline_dot.xml`):** Antique-gold vertical connecting line with ringed burgundy milestone dots, year pill badges, serif event headings, and descriptions.
+- **Timeline Unit Tests:** `TimelineDataTest` verifies all 18 personalities have complete, multi-event timelines.
+
 ### Opening & Running in Android Studio
 1. Open **Android Studio** and select **Open**.
 2. Choose this repository folder containing `settings.gradle.kts`.

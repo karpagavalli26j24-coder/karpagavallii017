@@ -162,6 +162,8 @@
     <string name="section_achievements">Major Achievements</string>
     <string name="section_contributions">Key Contributions</string>
     <string name="section_historical_importance">Historical Importance</string>
+    <string name="section_timeline">Historical Timeline</string>
+    <string name="section_timeline_subtitle">Key events and milestones in chronological order</string>
     <string name="section_quote">Memorable Quote</string>
     <string name="action_save_favorite">Save to Favorites</string>
     <string name="action_saved_favorite">Saved in Favorites</string>

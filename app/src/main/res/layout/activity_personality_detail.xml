@@ -479,6 +479,28 @@
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Historical Timeline Section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:text="@string/section_timeline"
+                android:textAppearance="@style/TextAppearance.Persona.Headline" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/section_timeline_subtitle"
+                android:textAppearance="@style/TextAppearance.Persona.Caption" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_timeline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:nestedScrollingEnabled="false" />
+
             <!-- Quote Card -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Persona.Card.Elevated"

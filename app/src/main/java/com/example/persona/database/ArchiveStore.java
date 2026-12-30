@@ -8,6 +8,7 @@ import com.example.persona.models.Biography;
 import com.example.persona.models.CategoryItem;
 import com.example.persona.models.LearningModule;
 import com.example.persona.models.Personality;
+import com.example.persona.models.TimelineEvent;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -62,6 +63,10 @@ public class ArchiveStore {
 
     public Biography getBiography(String personalityId) {
         return BiographyData.getById(personalityId);
+    }
+
+    public List<TimelineEvent> getTimeline(String personalityId) {
+        return TimelineData.getById(personalityId);
     }
 
     public List<LearningModule> getLearningModules() {
