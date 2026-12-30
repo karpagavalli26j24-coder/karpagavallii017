@@ -1,0 +1,13 @@
+<resources>
+    <style name="Base.Theme.Persona" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/persona_primary</item>
+        <item name="colorOnPrimary">@color/persona_on_primary</item>
+        <item name="colorPrimaryContainer">@color/persona_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/persona_on_primary_container</item>
+        <item name="colorSecondary">@color/persona_secondary</item>
+        <item name="android:colorBackground">@color/persona_background</item>
+        <item name="colorSurface">@color/persona_surface</item>
+    </style>
+
+    <style name="Theme.Persona" parent="Base.Theme.Persona" />
+</resources>

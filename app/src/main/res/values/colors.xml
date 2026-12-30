@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="persona_primary">#4F46E5</color>
+    <color name="persona_on_primary">#FFFFFF</color>
+    <color name="persona_primary_container">#E0E7FF</color>
+    <color name="persona_on_primary_container">#1E1B4B</color>
+    <color name="persona_secondary">#0EA5E9</color>
+    <color name="persona_background">#F8FAFC</color>
+    <color name="persona_surface">#FFFFFF</color>
+    <color name="persona_background_dark">#0F172A</color>
+    <color name="persona_surface_dark">#1E293B</color>
+    <color name="persona_primary_dark">#818CF8</color>
+    <color name="persona_on_primary_dark">#1E1B4B</color>
+</resources>
